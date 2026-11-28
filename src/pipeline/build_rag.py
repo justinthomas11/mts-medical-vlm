@@ -5,7 +5,10 @@ VAL, and writes top-k retrieved train reports for val and test queries (DR-018).
 Tuning objective (val only): mean example-based F1 between the query's CheXbert reference labels
 and the CheXbert labels of each retrieved train report.
 
-Usage: python src/pipeline/build_rag.py
+With --image-encoder raddino (DR-040) the visual channel uses RAD-DINO-MAIRA-2 CLS embeddings instead of
+LLaVA-Med CLIP; outputs then go to results/rag_raddino/ so the S1 files of the reported pipeline are untouched.
+
+Usage: python src/pipeline/build_rag.py [--image-encoder raddino]
 """
 
 import sys
@@ -15,6 +18,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+import argparse
 import json
 
 import numpy as np
@@ -23,6 +27,7 @@ import pandas as pd
 from src.evaluation.clinical_metrics import example_based_f1
 from src.pipeline.common import labels_for, load_benchmark, load_configs, load_reference_labels, path
 from src.rag.retriever import HybridRetriever
+from src.xai.encoders import ENCODERS
 
 
 def retrieval_label_f1(query_labels: np.ndarray, retrieved_uids: np.ndarray, ref: pd.DataFrame) -> float:
@@ -32,10 +37,14 @@ def retrieval_label_f1(query_labels: np.ndarray, retrieved_uids: np.ndarray, ref
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--image-encoder", choices=list(ENCODERS), default="clip")
+    args = ap.parse_args()
+
     dcfg, ecfg = load_configs()
     feat_dir = path(ecfg["paths"]["features_dir"])
     index = pd.read_csv(feat_dir / "feature_index.csv")
-    image_emb = np.load(feat_dir / "clip_pooled.npy")
+    image_emb = np.load(feat_dir / ENCODERS[args.image_encoder]["pooled"])
     article_emb = np.load(feat_dir / "medcpt_article.npy")
     query_emb = np.load(feat_dir / "medcpt_query.npy")
     ref = load_reference_labels(ecfg)
@@ -61,7 +70,7 @@ def main():
     best = max(tuning, key=lambda t: t["val_mean_example_f1"])
     retriever.alpha = best["alpha"]
 
-    out_dir = path(ecfg["paths"]["results_dir"]) / "s1"
+    out_dir = path(ecfg["paths"]["results_dir"]) / ("s1" if args.image_encoder == "clip" else f"rag_{args.image_encoder}")
     out_dir.mkdir(parents=True, exist_ok=True)
     for split in ("val", "test"):
         uids, scores = retriever.search(image_emb[rows[split]], query_emb[rows[split]], k=k)
@@ -75,7 +84,7 @@ def main():
         pd.DataFrame(records).to_csv(out_dir / f"retrieval_{split}.csv", index=False)
 
     with open(out_dir / "retrieval_tuning.json", "w") as f:
-        json.dump({"index_split": "train", "n_indexed": int(len(train_uids)), "k": k,
+        json.dump({"image_encoder": f"{args.image_encoder} pooled embedding ({ENCODERS[args.image_encoder]['pooled']})", "index_split": "train", "n_indexed": int(len(train_uids)), "k": k,
                    "selected_alpha": best["alpha"], "selection_split": "val",
                    "objective": "mean example-based F1, CheXbert(query reference) vs CheXbert(retrieved train report)",
                    "grid": tuning}, f, indent=2)

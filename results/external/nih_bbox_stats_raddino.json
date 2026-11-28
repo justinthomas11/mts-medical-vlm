@@ -1,0 +1,81 @@
+{
+  "bootstrap": "images resampled, B=2000, seed 42",
+  "subsets": {
+    "all_boxes": {
+      "pointing_game": {
+        "gradcam_hidden": 0.5640243902439024,
+        "gradcam_tokens": 0.5304878048780488,
+        "center_prior": 0.21544715447154472,
+        "uniform_chance": 0.07643377490159939
+      },
+      "hidden_minus_center": {
+        "delta": 0.34857723577235766,
+        "ci95": [
+          0.3178125834891798,
+          0.3803267392986345
+        ],
+        "p_value": 0.0,
+        "n_boxes": 984,
+        "n_images": 880
+      },
+      "hidden_minus_tokens": {
+        "delta": 0.03353658536585358,
+        "ci95": [
+          0.015135083964940076,
+          0.051653363561003786
+        ],
+        "p_value": 0.0,
+        "n_boxes": 984,
+        "n_images": 880
+      },
+      "hidden_minus_chance": {
+        "delta": 0.48759061534230297,
+        "ci95": [
+          0.4586898705354002,
+          0.5180514938662751
+        ],
+        "p_value": 0.0,
+        "n_boxes": 984,
+        "n_images": 880
+      }
+    },
+    "excluding_cardiomegaly": {
+      "pointing_game": {
+        "gradcam_hidden": 0.4916467780429594,
+        "gradcam_tokens": 0.47494033412887826,
+        "center_prior": 0.08353221957040573,
+        "uniform_chance": 0.05884368095306905
+      },
+      "hidden_minus_center": {
+        "delta": 0.4081145584725537,
+        "ci95": [
+          0.3730596315600237,
+          0.44258422751337734
+        ],
+        "p_value": 0.0,
+        "n_boxes": 838,
+        "n_images": 745
+      },
+      "hidden_minus_tokens": {
+        "delta": 0.01670644391408116,
+        "ci95": [
+          -0.0023923444976076138,
+          0.03533777497799343
+        ],
+        "p_value": 0.1,
+        "n_boxes": 838,
+        "n_images": 745
+      },
+      "hidden_minus_chance": {
+        "delta": 0.4328030970898904,
+        "ci95": [
+          0.3978796199525941,
+          0.46634855722269136
+        ],
+        "p_value": 0.0,
+        "n_boxes": 838,
+        "n_images": 745
+      }
+    }
+  }
+}

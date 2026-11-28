@@ -14,6 +14,7 @@
   },
   "frame": 512,
   "head": "IU-trained S2 head (train split only), unchanged",
+  "encoder": "LLaVA-Med CLIP ViT-L/14-336 vision tower, layer -2 (24x24)",
   "chance": "mean box area fraction (uniform heatmap)",
   "methods": {
     "center_prior": {

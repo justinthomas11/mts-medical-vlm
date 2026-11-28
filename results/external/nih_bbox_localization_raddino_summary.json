@@ -1,0 +1,579 @@
+{
+  "dataset": "NIH ChestX-ray14 BBox_List_2017 (CC0)",
+  "n_images": 880,
+  "n_missing_images": 0,
+  "label_mapping": {
+    "Cardiomegaly": "Cardiomegaly",
+    "Effusion": "Pleural Effusion",
+    "Atelectasis": "Atelectasis",
+    "Pneumothorax": "Pneumothorax",
+    "Pneumonia": "Pneumonia",
+    "Infiltrate": "Lung Opacity",
+    "Mass": "Lung Lesion",
+    "Nodule": "Lung Lesion"
+  },
+  "frame": 512,
+  "head": "IU-trained S2 head (train split only), unchanged",
+  "encoder": "microsoft/rad-dino-maira-2 (MAIRA-2 encoder), final layer (37x37)",
+  "chance": "mean box area fraction (uniform heatmap)",
+  "methods": {
+    "center_prior": {
+      "all_boxes": {
+        "overall": {
+          "n": 984,
+          "pointing_game": 0.21544715447154472,
+          "pointing_game_ci95": [
+            0.1908913013732341,
+            0.2422161927837239
+          ],
+          "smr": 0.13114851347558346,
+          "chance_area_fraction": 0.07643377490159942
+        },
+        "Infiltrate": {
+          "n": 123,
+          "pointing_game": 0.22764227642276422,
+          "pointing_game_ci95": [
+            0.16245354051668648,
+            0.30932858774407335
+          ],
+          "smr": 0.17031396813522232,
+          "chance_area_fraction": 0.09784251887623857
+        },
+        "Atelectasis": {
+          "n": 180,
+          "pointing_game": 0.06111111111111111,
+          "pointing_game_ci95": [
+            0.034462356876136024,
+            0.10610212907263727
+          ],
+          "smr": 0.056398308883327204,
+          "chance_area_fraction": 0.032673750983344185
+        },
+        "Pneumonia": {
+          "n": 120,
+          "pointing_game": 0.14166666666666666,
+          "pointing_game_ci95": [
+            0.09036804031591959,
+            0.21519648727416324
+          ],
+          "smr": 0.1615026243712033,
+          "chance_area_fraction": 0.09539550145467122
+        },
+        "Cardiomegaly": {
+          "n": 146,
+          "pointing_game": 0.9726027397260274,
+          "pointing_game_ci95": [
+            0.9316770969839958,
+            0.9892954500256466
+          ],
+          "smr": 0.35114545811290954,
+          "chance_area_fraction": 0.17739609496234215
+        },
+        "Effusion": {
+          "n": 153,
+          "pointing_game": 0.026143790849673203,
+          "pointing_game_ci95": [
+            0.010212574388730519,
+            0.06528780306214987
+          ],
+          "smr": 0.08956736974440901,
+          "chance_area_fraction": 0.06967474744210836
+        },
+        "Pneumothorax": {
+          "n": 98,
+          "pointing_game": 0.01020408163265306,
+          "pointing_game_ci95": [
+            0.0018035013277367812,
+            0.055556163092303754
+          ],
+          "smr": 0.0656748527808497,
+          "chance_area_fraction": 0.05300412859235491
+        },
+        "Mass": {
+          "n": 85,
+          "pointing_game": 0.10588235294117647,
+          "pointing_game_ci95": [
+            0.056711765159551245,
+            0.18913702639755714
+          ],
+          "smr": 0.07655449408430831,
+          "chance_area_fraction": 0.04303799797506894
+        },
+        "Nodule": {
+          "n": 79,
+          "pointing_game": 0.0,
+          "pointing_game_ci95": [
+            -3.469446951953614e-18,
+            0.04637283683559951
+          ],
+          "smr": 0.008293628237083963,
+          "chance_area_fraction": 0.005503400971617879
+        }
+      },
+      "head_predicted_positive": {
+        "overall": {
+          "n": 725,
+          "pointing_game": 0.23448275862068965,
+          "pointing_game_ci95": [
+            0.205091417425395,
+            0.26667309217449614
+          ],
+          "smr": 0.14636672920941735,
+          "chance_area_fraction": 0.08585585495521282
+        },
+        "Infiltrate": {
+          "n": 94,
+          "pointing_game": 0.2553191489361702,
+          "pointing_game_ci95": [
+            0.17799224189785487,
+            0.3518600908522227
+          ],
+          "smr": 0.19431627185823297,
+          "chance_area_fraction": 0.11244891552214926
+        },
+        "Atelectasis": {
+          "n": 145,
+          "pointing_game": 0.06896551724137931,
+          "pointing_game_ci95": [
+            0.03788854361530439,
+            0.12229248104446813
+          ],
+          "smr": 0.06218819913310347,
+          "chance_area_fraction": 0.036010031864560886
+        },
+        "Pneumonia": {
+          "n": 105,
+          "pointing_game": 0.1619047619047619,
+          "pointing_game_ci95": [
+            0.10361201777616731,
+            0.2440638708546503
+          ],
+          "smr": 0.17310852949068184,
+          "chance_area_fraction": 0.10187911987304688
+        },
+        "Cardiomegaly": {
+          "n": 115,
+          "pointing_game": 0.9739130434782609,
+          "pointing_game_ci95": [
+            0.9260981308647812,
+            0.9910891166983616
+          ],
+          "smr": 0.3485515586457165,
+          "chance_area_fraction": 0.1768926537555197
+        },
+        "Effusion": {
+          "n": 116,
+          "pointing_game": 0.017241379310344827,
+          "pointing_game_ci95": [
+            0.004740913854513688,
+            0.06069212442267886
+          ],
+          "smr": 0.09327932154888223,
+          "chance_area_fraction": 0.07238605104643724
+        },
+        "Pneumothorax": {
+          "n": 90,
+          "pointing_game": 0.011111111111111112,
+          "pointing_game_ci95": [
+            0.00196403353551235,
+            0.06028554447679775
+          ],
+          "smr": 0.07002254132631062,
+          "chance_area_fraction": 0.05613721211751302
+        },
+        "Nodule": {
+          "n": 30,
+          "pointing_game": 0.0,
+          "pointing_game_ci95": [
+            -1.3877787807814457e-17,
+            0.113517091390478
+          ],
+          "smr": 0.008725085613392128,
+          "chance_area_fraction": 0.006357065836588542
+        },
+        "Mass": {
+          "n": 30,
+          "pointing_game": 0.13333333333333333,
+          "pointing_game_ci95": [
+            0.05309569424218104,
+            0.2968168394441695
+          ],
+          "smr": 0.1062950939878211,
+          "chance_area_fraction": 0.0591345469156901
+        }
+      }
+    },
+    "gradcam_hidden": {
+      "all_boxes": {
+        "overall": {
+          "n": 984,
+          "pointing_game": 0.5640243902439024,
+          "pointing_game_ci95": [
+            0.5328506331180557,
+            0.5947001806966287
+          ],
+          "smr": 0.2558831539332104,
+          "chance_area_fraction": 0.07643377490159942
+        },
+        "Infiltrate": {
+          "n": 123,
+          "pointing_game": 0.6747967479674797,
+          "pointing_game_ci95": [
+            0.5878063534814894,
+            0.7511991462914559
+          ],
+          "smr": 0.3488062854129367,
+          "chance_area_fraction": 0.09784251887623857
+        },
+        "Atelectasis": {
+          "n": 180,
+          "pointing_game": 0.5111111111111111,
+          "pointing_game_ci95": [
+            0.438618730048297,
+            0.5831391310669239
+          ],
+          "smr": 0.16059187269990313,
+          "chance_area_fraction": 0.032673750983344185
+        },
+        "Pneumonia": {
+          "n": 120,
+          "pointing_game": 0.675,
+          "pointing_game_ci95": [
+            0.5869001692187791,
+            0.7522427359116458
+          ],
+          "smr": 0.36215535810527705,
+          "chance_area_fraction": 0.09539550145467122
+        },
+        "Cardiomegaly": {
+          "n": 146,
+          "pointing_game": 0.9794520547945206,
+          "pointing_game_ci95": [
+            0.9413322297150013,
+            0.9929877455121721
+          ],
+          "smr": 0.4602145158672986,
+          "chance_area_fraction": 0.17739609496234215
+        },
+        "Effusion": {
+          "n": 153,
+          "pointing_game": 0.40522875816993464,
+          "pointing_game_ci95": [
+            0.33068149267038227,
+            0.4844185828197938
+          ],
+          "smr": 0.22821327893282561,
+          "chance_area_fraction": 0.06967474744210836
+        },
+        "Pneumothorax": {
+          "n": 98,
+          "pointing_game": 0.24489795918367346,
+          "pointing_game_ci95": [
+            0.1704485358593521,
+            0.3385929560260857
+          ],
+          "smr": 0.12476567910925951,
+          "chance_area_fraction": 0.05300412859235491
+        },
+        "Mass": {
+          "n": 85,
+          "pointing_game": 0.5411764705882353,
+          "pointing_game_ci95": [
+            0.4357614755911955,
+            0.6430304417088081
+          ],
+          "smr": 0.21762581106056186,
+          "chance_area_fraction": 0.04303799797506894
+        },
+        "Nodule": {
+          "n": 79,
+          "pointing_game": 0.3037974683544304,
+          "pointing_game_ci95": [
+            0.2134431893931135,
+            0.41234868328921037
+          ],
+          "smr": 0.046677073666695476,
+          "chance_area_fraction": 0.005503400971617879
+        }
+      },
+      "head_predicted_positive": {
+        "overall": {
+          "n": 725,
+          "pointing_game": 0.5793103448275863,
+          "pointing_game_ci95": [
+            0.5430492111933168,
+            0.6147354158093131
+          ],
+          "smr": 0.26926640598328205,
+          "chance_area_fraction": 0.08585585495521282
+        },
+        "Infiltrate": {
+          "n": 94,
+          "pointing_game": 0.6595744680851063,
+          "pointing_game_ci95": [
+            0.5592063321592242,
+            0.7474117116994208
+          ],
+          "smr": 0.3600708909649798,
+          "chance_area_fraction": 0.11244891552214926
+        },
+        "Atelectasis": {
+          "n": 145,
+          "pointing_game": 0.5310344827586206,
+          "pointing_game_ci95": [
+            0.45005692704969014,
+            0.6104100391748062
+          ],
+          "smr": 0.17020777499238993,
+          "chance_area_fraction": 0.036010031864560886
+        },
+        "Pneumonia": {
+          "n": 105,
+          "pointing_game": 0.7047619047619048,
+          "pointing_game_ci95": [
+            0.6115334816944522,
+            0.7835360505432216
+          ],
+          "smr": 0.3694994408992075,
+          "chance_area_fraction": 0.10187911987304688
+        },
+        "Cardiomegaly": {
+          "n": 115,
+          "pointing_game": 0.9739130434782609,
+          "pointing_game_ci95": [
+            0.9260981308647812,
+            0.9910891166983616
+          ],
+          "smr": 0.4595866553161455,
+          "chance_area_fraction": 0.1768926537555197
+        },
+        "Effusion": {
+          "n": 116,
+          "pointing_game": 0.4224137931034483,
+          "pointing_game_ci95": [
+            0.3364297752944397,
+            0.5133719630001092
+          ],
+          "smr": 0.21842176211066544,
+          "chance_area_fraction": 0.07238605104643724
+        },
+        "Pneumothorax": {
+          "n": 90,
+          "pointing_game": 0.26666666666666666,
+          "pointing_game_ci95": [
+            0.18623692042961365,
+            0.3662003781671706
+          ],
+          "smr": 0.13311259662991182,
+          "chance_area_fraction": 0.05613721211751302
+        },
+        "Nodule": {
+          "n": 30,
+          "pointing_game": 0.2,
+          "pointing_game_ci95": [
+            0.09504978102401235,
+            0.37306047381027446
+          ],
+          "smr": 0.04021284654736519,
+          "chance_area_fraction": 0.006357065836588542
+        },
+        "Mass": {
+          "n": 30,
+          "pointing_game": 0.5333333333333333,
+          "pointing_game_ci95": [
+            0.3614201328152505,
+            0.6976787277587178
+          ],
+          "smr": 0.217266768651704,
+          "chance_area_fraction": 0.0591345469156901
+        }
+      }
+    },
+    "gradcam_tokens": {
+      "all_boxes": {
+        "overall": {
+          "n": 984,
+          "pointing_game": 0.5304878048780488,
+          "pointing_game_ci95": [
+            0.49924658140551553,
+            0.561491901363382
+          ],
+          "smr": 0.2244309856803372,
+          "chance_area_fraction": 0.07643377490159942
+        },
+        "Infiltrate": {
+          "n": 123,
+          "pointing_game": 0.6504065040650406,
+          "pointing_game_ci95": [
+            0.5627413223113369,
+            0.7289610844700345
+          ],
+          "smr": 0.3380546318594275,
+          "chance_area_fraction": 0.09784251887623857
+        },
+        "Atelectasis": {
+          "n": 180,
+          "pointing_game": 0.45555555555555555,
+          "pointing_game_ci95": [
+            0.3844867192285162,
+            0.5284818363106002
+          ],
+          "smr": 0.1461225973867436,
+          "chance_area_fraction": 0.032673750983344185
+        },
+        "Pneumonia": {
+          "n": 120,
+          "pointing_game": 0.6583333333333333,
+          "pointing_game_ci95": [
+            0.5697466444292892,
+            0.7370969364029997
+          ],
+          "smr": 0.3145357269948969,
+          "chance_area_fraction": 0.09539550145467122
+        },
+        "Cardiomegaly": {
+          "n": 146,
+          "pointing_game": 0.8493150684931506,
+          "pointing_game_ci95": [
+            0.7823827384321859,
+            0.8983361006618974
+          ],
+          "smr": 0.35447451023206317,
+          "chance_area_fraction": 0.17739609496234215
+        },
+        "Effusion": {
+          "n": 153,
+          "pointing_game": 0.39869281045751637,
+          "pointing_game_ci95": [
+            0.324505069656296,
+            0.47784328690216815
+          ],
+          "smr": 0.2245983890907571,
+          "chance_area_fraction": 0.06967474744210836
+        },
+        "Pneumothorax": {
+          "n": 98,
+          "pointing_game": 0.2653061224489796,
+          "pointing_game_ci95": [
+            0.18795601447811167,
+            0.36036215805649113
+          ],
+          "smr": 0.11667233077652406,
+          "chance_area_fraction": 0.05300412859235491
+        },
+        "Mass": {
+          "n": 85,
+          "pointing_game": 0.5411764705882353,
+          "pointing_game_ci95": [
+            0.4357614755911955,
+            0.6430304417088081
+          ],
+          "smr": 0.17547428082565175,
+          "chance_area_fraction": 0.04303799797506894
+        },
+        "Nodule": {
+          "n": 79,
+          "pointing_game": 0.3037974683544304,
+          "pointing_game_ci95": [
+            0.2134431893931135,
+            0.41234868328921037
+          ],
+          "smr": 0.03477191279359396,
+          "chance_area_fraction": 0.005503400971617879
+        }
+      },
+      "head_predicted_positive": {
+        "overall": {
+          "n": 725,
+          "pointing_game": 0.5531034482758621,
+          "pointing_game_ci95": [
+            0.516727535818383,
+            0.5889195622616389
+          ],
+          "smr": 0.24413934612550356,
+          "chance_area_fraction": 0.08585585495521282
+        },
+        "Infiltrate": {
+          "n": 94,
+          "pointing_game": 0.648936170212766,
+          "pointing_game_ci95": [
+            0.5483301998756748,
+            0.7378466410590606
+          ],
+          "smr": 0.3568816927677773,
+          "chance_area_fraction": 0.11244891552214926
+        },
+        "Atelectasis": {
+          "n": 145,
+          "pointing_game": 0.4827586206896552,
+          "pointing_game_ci95": [
+            0.4029227213592587,
+            0.5634845196271321
+          ],
+          "smr": 0.15890147562684684,
+          "chance_area_fraction": 0.036010031864560886
+        },
+        "Pneumonia": {
+          "n": 105,
+          "pointing_game": 0.6952380952380952,
+          "pointing_game_ci95": [
+            0.6015949639138787,
+            0.7750992412429729
+          ],
+          "smr": 0.32880337642771856,
+          "chance_area_fraction": 0.10187911987304688
+        },
+        "Cardiomegaly": {
+          "n": 115,
+          "pointing_game": 0.8782608695652174,
+          "pointing_game_ci95": [
+            0.8059859770289615,
+            0.9260809086407031
+          ],
+          "smr": 0.3700157576281091,
+          "chance_area_fraction": 0.1768926537555197
+        },
+        "Effusion": {
+          "n": 116,
+          "pointing_game": 0.4224137931034483,
+          "pointing_game_ci95": [
+            0.3364297752944397,
+            0.5133719630001092
+          ],
+          "smr": 0.21771822756975248,
+          "chance_area_fraction": 0.07238605104643724
+        },
+        "Pneumothorax": {
+          "n": 90,
+          "pointing_game": 0.28888888888888886,
+          "pointing_game_ci95": [
+            0.2054199396270598,
+            0.38964237815098307
+          ],
+          "smr": 0.12457756932255709,
+          "chance_area_fraction": 0.05613721211751302
+        },
+        "Nodule": {
+          "n": 30,
+          "pointing_game": 0.2,
+          "pointing_game_ci95": [
+            0.09504978102401235,
+            0.37306047381027446
+          ],
+          "smr": 0.034189717906216784,
+          "chance_area_fraction": 0.006357065836588542
+        },
+        "Mass": {
+          "n": 30,
+          "pointing_game": 0.5,
+          "pointing_game_ci95": [
+            0.33153851227173764,
+            0.6684614877282624
+          ],
+          "smr": 0.19480930094917615,
+          "chance_area_fraction": 0.0591345469156901
+        }
+      }
+    }
+  }
+}

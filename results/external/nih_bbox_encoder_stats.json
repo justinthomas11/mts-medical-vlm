@@ -1,0 +1,286 @@
+{
+  "cam": "gradcam_hidden",
+  "bootstrap": "images resampled, B=2000, seed 42",
+  "subsets": {
+    "all_boxes": {
+      "n_boxes": 984,
+      "pointing_game": {
+        "raddino": 0.5640243902439024,
+        "clip": 0.27947154471544716,
+        "prior": 0.21544715447154472
+      },
+      "raddino_minus_clip": {
+        "delta": 0.2845528455284552,
+        "ci95": [
+          0.24799114826653557,
+          0.3206986515475277
+        ],
+        "p_value": 0.0,
+        "n_boxes": 984,
+        "n_images": 880
+      },
+      "raddino_minus_prior": {
+        "delta": 0.34857723577235766,
+        "ci95": [
+          0.3178125834891798,
+          0.3803267392986345
+        ],
+        "p_value": 0.0,
+        "n_boxes": 984,
+        "n_images": 880
+      }
+    },
+    "excluding_cardiomegaly": {
+      "n_boxes": 838,
+      "pointing_game": {
+        "raddino": 0.4916467780429594,
+        "clip": 0.2732696897374702,
+        "prior": 0.08353221957040573
+      },
+      "raddino_minus_clip": {
+        "delta": 0.21837708830548924,
+        "ci95": [
+          0.17772124285777563,
+          0.2580280863831859
+        ],
+        "p_value": 0.0,
+        "n_boxes": 838,
+        "n_images": 745
+      },
+      "raddino_minus_prior": {
+        "delta": 0.4081145584725537,
+        "ci95": [
+          0.3730596315600237,
+          0.44258422751337734
+        ],
+        "p_value": 0.0,
+        "n_boxes": 838,
+        "n_images": 745
+      }
+    },
+    "Atelectasis": {
+      "n_boxes": 180,
+      "pointing_game": {
+        "raddino": 0.5111111111111111,
+        "clip": 0.17222222222222222,
+        "prior": 0.06111111111111111
+      },
+      "raddino_minus_clip": {
+        "delta": 0.33888888888888885,
+        "ci95": [
+          0.25,
+          0.42222222222222217
+        ],
+        "p_value": 0.0,
+        "n_boxes": 180,
+        "n_images": 180
+      },
+      "raddino_minus_prior": {
+        "delta": 0.44999999999999996,
+        "ci95": [
+          0.37222222222222223,
+          0.5277777777777777
+        ],
+        "p_value": 0.0,
+        "n_boxes": 180,
+        "n_images": 180
+      }
+    },
+    "Cardiomegaly": {
+      "n_boxes": 146,
+      "pointing_game": {
+        "raddino": 0.9794520547945206,
+        "clip": 0.3150684931506849,
+        "prior": 0.9726027397260274
+      },
+      "raddino_minus_clip": {
+        "delta": 0.6643835616438356,
+        "ci95": [
+          0.5888698630136986,
+          0.7397260273972603
+        ],
+        "p_value": 0.0,
+        "n_boxes": 146,
+        "n_images": 146
+      },
+      "raddino_minus_prior": {
+        "delta": 0.006849315068493178,
+        "ci95": [
+          -0.0273972602739726,
+          0.04109589041095896
+        ],
+        "p_value": 0.798,
+        "n_boxes": 146,
+        "n_images": 146
+      }
+    },
+    "Effusion": {
+      "n_boxes": 153,
+      "pointing_game": {
+        "raddino": 0.40522875816993464,
+        "clip": 0.2222222222222222,
+        "prior": 0.026143790849673203
+      },
+      "raddino_minus_clip": {
+        "delta": 0.18300653594771243,
+        "ci95": [
+          0.09150326797385622,
+          0.27450980392156865
+        ],
+        "p_value": 0.0,
+        "n_boxes": 153,
+        "n_images": 153
+      },
+      "raddino_minus_prior": {
+        "delta": 0.3790849673202614,
+        "ci95": [
+          0.3071895424836601,
+          0.45767973856209065
+        ],
+        "p_value": 0.0,
+        "n_boxes": 153,
+        "n_images": 153
+      }
+    },
+    "Infiltrate": {
+      "n_boxes": 123,
+      "pointing_game": {
+        "raddino": 0.6747967479674797,
+        "clip": 0.5284552845528455,
+        "prior": 0.22764227642276422
+      },
+      "raddino_minus_clip": {
+        "delta": 0.14634146341463417,
+        "ci95": [
+          0.03252032520325199,
+          0.2682926829268293
+        ],
+        "p_value": 0.024,
+        "n_boxes": 123,
+        "n_images": 123
+      },
+      "raddino_minus_prior": {
+        "delta": 0.44715447154471544,
+        "ci95": [
+          0.3577235772357723,
+          0.5365853658536586
+        ],
+        "p_value": 0.0,
+        "n_boxes": 123,
+        "n_images": 123
+      }
+    },
+    "Mass": {
+      "n_boxes": 85,
+      "pointing_game": {
+        "raddino": 0.5411764705882353,
+        "clip": 0.2,
+        "prior": 0.10588235294117647
+      },
+      "raddino_minus_clip": {
+        "delta": 0.34117647058823525,
+        "ci95": [
+          0.2,
+          0.48235294117647054
+        ],
+        "p_value": 0.0,
+        "n_boxes": 85,
+        "n_images": 85
+      },
+      "raddino_minus_prior": {
+        "delta": 0.4352941176470588,
+        "ci95": [
+          0.32941176470588235,
+          0.5529411764705882
+        ],
+        "p_value": 0.0,
+        "n_boxes": 85,
+        "n_images": 85
+      }
+    },
+    "Nodule": {
+      "n_boxes": 79,
+      "pointing_game": {
+        "raddino": 0.3037974683544304,
+        "clip": 0.08860759493670886,
+        "prior": 0.0
+      },
+      "raddino_minus_clip": {
+        "delta": 0.21518987341772153,
+        "ci95": [
+          0.11392405063291139,
+          0.3291139240506329
+        ],
+        "p_value": 0.001,
+        "n_boxes": 79,
+        "n_images": 79
+      },
+      "raddino_minus_prior": {
+        "delta": 0.3037974683544304,
+        "ci95": [
+          0.21487341772151902,
+          0.4050632911392405
+        ],
+        "p_value": 0.0,
+        "n_boxes": 79,
+        "n_images": 79
+      }
+    },
+    "Pneumonia": {
+      "n_boxes": 120,
+      "pointing_game": {
+        "raddino": 0.675,
+        "clip": 0.525,
+        "prior": 0.14166666666666666
+      },
+      "raddino_minus_clip": {
+        "delta": 0.15000000000000002,
+        "ci95": [
+          0.03312500000000001,
+          0.2666666666666667
+        ],
+        "p_value": 0.016,
+        "n_boxes": 120,
+        "n_images": 120
+      },
+      "raddino_minus_prior": {
+        "delta": 0.5333333333333334,
+        "ci95": [
+          0.44166666666666665,
+          0.625
+        ],
+        "p_value": 0.0,
+        "n_boxes": 120,
+        "n_images": 120
+      }
+    },
+    "Pneumothorax": {
+      "n_boxes": 98,
+      "pointing_game": {
+        "raddino": 0.24489795918367346,
+        "clip": 0.12244897959183673,
+        "prior": 0.01020408163265306
+      },
+      "raddino_minus_clip": {
+        "delta": 0.12244897959183673,
+        "ci95": [
+          0.03061224489795919,
+          0.21428571428571425
+        ],
+        "p_value": 0.012,
+        "n_boxes": 98,
+        "n_images": 98
+      },
+      "raddino_minus_prior": {
+        "delta": 0.2346938775510204,
+        "ci95": [
+          0.15306122448979592,
+          0.32653061224489793
+        ],
+        "p_value": 0.0,
+        "n_boxes": 98,
+        "n_images": 98
+      }
+    }
+  }
+}

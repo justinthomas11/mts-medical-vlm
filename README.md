@@ -4,7 +4,9 @@
 
 M.Tech Data Science dissertation, Christ University, Bangalore.
 
-> **Status:** Phase I (literature review, problem statement, methodology) complete. Phase II (data audit, preprocessing, and patient-level splitting) complete. Baseline VLM selection in progress.
+> **Status:** Phases I–II complete; S0–S3 evaluated on the 734 held-out test patients. Phase III added trivial
+> baselines, validation-selected revisions, an external localization test on NIH radiologist boxes, two
+> (rejected) LoRA fine-tuning recipes, and MAIRA-2 as a second base model (run in progress).
 
 > **Disclaimer:** This is a research project. It is not a medical device and must not be used for clinical decisions.
 
@@ -81,6 +83,38 @@ Each stage is scored with MTS to isolate what each component contributes.
 | Reliability | Hallucination rate, calibration (ECE, Brier), response time |
 | Explainability | Grad-CAM localization accuracy, automated clinical validity |
 | **MTS** | Weighted composite of the three dimensions (weights to be defined) |
+
+---
+
+## Results (test split, 734 patients)
+
+All numbers come from committed files under `results/` (no number is typed by hand); 95% CIs are paired
+patient-level bootstraps (B = 2,000, seed 42).
+
+**Stage-wise ablation** (`results/ablation/ablation_test.md`, `ablation_test_camhidden.md`):
+
+| Stage | CheXbert micro-F1 | macro-F1 | RadGraph F1 | Hallucination | ECE | Pointing Game | MTS |
+|---|---|---|---|---|---|---|---|
+| S0 LLaVA-Med | 0.154 | 0.115 | 0.074 | 0.914 | 0.181 | — | 0.182 |
+| S1 +RAG | 0.309 | 0.089 | 0.291 | 0.848 | 0.103 | — | 0.277 |
+| S2 +Grad-CAM (patch tokens / hidden layer, DR-029) | 0.309 | 0.089 | 0.291 | 0.848 | 0.103 | 0.155 / 0.203 | 0.287 / 0.295 |
+| S3 +Uncertainty (patch / hidden) | 0.309 | 0.089 | 0.291 | 0.848 | 0.068 | 0.155 / 0.203 | 0.292 / 0.301 |
+
+Pointing Game chance rate (organ-mask area) = 0.099. MTS = 0.4·D + 0.3·R + 0.3·E, weights fixed before testing (DR-021).
+
+**Baselines without a VLM** (DR-033, `results/baselines/`): one constant normal report reaches micro-F1 0.364
+(above every VLM stage) but macro-F1 0.040; copying the top retrieved training report reaches micro-F1 0.280,
+macro-F1 0.121 and RadGraph 0.274, close to S1. Micro-F1 alone is therefore not evidence of clinical value.
+
+**Review flag** (DR-028, `results/s3/review_flag_v2_test.json`): disagreement among the three retrieved reports
+flags 14.9% of reports (example F1 0.248 flagged vs 0.353 kept); AURC 0.629 vs 0.662 for keeping everything
+(original flag: 0.673).
+
+**External localization** (DR-034, NIH ChestX-ray14, 984 radiologist boxes, `results/external/`): hidden-layer
+Grad-CAM Pointing Game 0.279 vs chance 0.076 and a centre prior 0.215; the prior wins only on cardiomegaly.
+
+**Fine-tuning** (DR-030–032, DR-036, `results_v2/`, `results_v3/`): two LoRA recipes lowered validation loss but
+collapsed toward template reports; the zero-shot model was kept both times.
 
 ---
 
@@ -191,6 +225,18 @@ python src/evaluation/build_ablation.py --split test
 python src/evaluation/bootstrap_ci.py --split test
 ```
 
+**Phase III analyses** (CPU unless noted; all read saved outputs):
+```bash
+python src/pipeline/tune_review_flag.py --apply-test        # review flag v2 (DR-028)
+python src/evaluation/build_ablation.py --split test --loc-tag camhidden
+python src/pipeline/run_baselines.py && python src/evaluation/compare_baselines.py --split test   # DR-033
+python src/evaluation/findings_only_eval.py --split test --system "LLaVA-Med S1=results/s1/generations_test.jsonl"  # DR-037
+python src/evaluation/external_localization_stats.py        # after notebooks/kaggle_nih_external.ipynb (DR-034)
+python src/evaluation/compare_models.py --model-dir results_maira2 --name MAIRA-2   # after notebooks/kaggle_maira2.ipynb
+```
+GPU notebooks: `kaggle_v2_finetune.ipynb` / `kaggle_v3_finetune.ipynb` (LoRA, DR-030/032),
+`kaggle_maira2.ipynb` (DR-035; needs the gated model licence and an `HF_TOKEN` Kaggle secret).
+
 ---
 
 ## Roadmap
@@ -201,16 +247,19 @@ python src/evaluation/bootstrap_ci.py --split test
 - [x] Evaluation stack: CheXbert, BLEU/ROUGE-L, RadGraph, hallucination, ECE, MTS, bootstrap CIs
 - [x] S0–S3 implemented; prompt and RAG layout selected on val (DR-024, DR-025); smoke-tested on 20 patients
 - [x] S2 Grad-CAM head trained (train) and localization evaluated on val
-- [ ] Final FP16 generation on the 734 test patients (Kaggle)
-- [ ] Final S0–S3 ablation table and MTS on test
-- [ ] Result analysis and publication
+- [x] Final FP16 generation on the 734 test patients (Kaggle)
+- [x] Final S0–S3 ablation table and MTS on test, with bootstrap CIs
+- [x] Baselines, review flag v2, hidden-layer Grad-CAM, NIH external localization test
+- [x] LoRA fine-tuning (two recipes, both rejected on validation)
+- [ ] MAIRA-2 second base model (Kaggle run in progress)
+- [ ] Dissertation and conference paper
 
 ---
 
 ## Known Limitations
 
-- Single dataset (IU X-Ray, chest X-rays only), so generalization to other modalities is not claimed.
-- IU X-Ray has no gold diagnostic labels or bounding boxes. Labels are derived from reports via clinical rules, and localization evaluation uses anatomical priors and Pointing Game metrics.
+- Report generation is evaluated on one dataset (IU X-Ray); generalization to other hospitals or modalities is not claimed.
+- IU X-Ray has no gold diagnostic labels or bounding boxes. Evaluation labels come from CheXbert on both reference and generated reports; IU localization uses organ masks, and only the NIH external test (DR-034) uses radiologist-drawn boxes.
 - Automated clinical validity is evaluated via standardized clinical NLP metrics (RadGraph entity/relation agreement and CheXbert diagnostic label concordance).
 - The LLaVA-Med checkpoint is a community Hugging Face conversion of the official release (DR-022). Prompt and RAG choices were tuned in 4-bit on 40 val patients; final runs use FP16.
 - Grad-CAM explains the frozen vision encoder through a separate head, not the language model's reasoning (DR-016). Ribs are not segmented, so rib fractures fall outside the bony-thorax target (DR-019).

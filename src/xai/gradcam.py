@@ -8,15 +8,16 @@ encoder is frozen, Grad-CAM needs gradients only through the classification head
 reshaped to the 24x24 patch grid.
 """
 
+import math
+
 import numpy as np
 import torch
 import torch.nn.functional as F
 
-from src.models.vision_encoder import GRID
-
 
 def gradcam(head: torch.nn.Module, tokens: torch.Tensor, class_idx: int, layer: str = "tokens") -> np.ndarray:
-    """tokens: (576, D) patch tokens for one image. Returns a (24, 24) CAM scaled to [0, 1].
+    """tokens: (T, D) patch tokens for one image (T = 576 for CLIP, 1369 for RAD-DINO). Returns a square
+    (sqrt(T), sqrt(T)) CAM scaled to [0, 1].
 
     layer="tokens": target layer is the frozen encoder's patch tokens (DR-016, v1).
     layer="hidden": target layer is the head's per-token hidden activations (after LayerNorm-Linear-GELU,
@@ -36,7 +37,10 @@ def gradcam(head: torch.nn.Module, tokens: torch.Tensor, class_idx: int, layer: 
     (grad,) = torch.autograd.grad(logit, a)
     weights = grad[0].mean(dim=0)                      # (D,)
     cam = F.relu((a[0] * weights).sum(dim=1)).detach()  # (576,)
-    cam = cam.reshape(GRID, GRID).cpu().numpy()
+    grid = math.isqrt(cam.numel())
+    if grid * grid != cam.numel():
+        raise ValueError(f"{cam.numel()} tokens do not form a square grid")
+    cam = cam.reshape(grid, grid).cpu().numpy()
     peak = cam.max()
     return cam / peak if peak > 0 else cam
 

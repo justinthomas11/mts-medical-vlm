@@ -8,7 +8,7 @@ gradcam_hidden - center_prior, gradcam_hidden - gradcam_tokens, and gradcam_hidd
 (expected hit rate of a uniform heatmap = box area fraction).
 
 Output: results/external/nih_bbox_stats.json
-Usage:  python src/evaluation/external_localization_stats.py
+Usage:  python src/evaluation/external_localization_stats.py [--encoder raddino]
 """
 
 import sys
@@ -44,9 +44,15 @@ def paired_image_bootstrap(wide: pd.DataFrame, a: str, b: str, n_boot: int = 200
 def main():
     from src.pipeline.common import load_configs, path
 
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--encoder", default="clip")
+    args = ap.parse_args()
+    sfx = "" if args.encoder == "clip" else f"_{args.encoder}"
+
     _, ecfg = load_configs()
     out_dir = path(ecfg["paths"]["results_dir"]) / "external"
-    d = pd.read_csv(out_dir / "nih_bbox_localization.csv")
+    d = pd.read_csv(out_dir / f"nih_bbox_localization{sfx}.csv")
     keys = ["image", "nih_label", "mask_area_fraction"]
     wide = d.pivot_table(index=keys, columns="method", values="hit", aggfunc="first").reset_index()
     wide.columns.name = None
@@ -61,7 +67,7 @@ def main():
             "hidden_minus_tokens": paired_image_bootstrap(sub, "gradcam_hidden", "gradcam_tokens"),
             "hidden_minus_chance": paired_image_bootstrap(sub, "gradcam_hidden", "uniform_chance"),
         }
-    (out_dir / "nih_bbox_stats.json").write_text(json.dumps(out, indent=2))
+    (out_dir / f"nih_bbox_stats{sfx}.json").write_text(json.dumps(out, indent=2))
     for name, s in out["subsets"].items():
         print(name, {k: round(v, 3) for k, v in s["pointing_game"].items()})
         for c in ("hidden_minus_center", "hidden_minus_tokens", "hidden_minus_chance"):

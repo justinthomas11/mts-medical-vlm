@@ -6,7 +6,7 @@ Outputs:
   checkpoints/xai_head.pt                (git-ignored)
   results/s2/head_training.json          history, selected epoch, val AUROC/F1, thresholds
 
-Usage: python src/pipeline/train_xai_head.py
+Usage: python src/pipeline/train_xai_head.py [--encoder raddino]   (DR-039: head on RAD-DINO-MAIRA-2 tokens)
 """
 
 import sys
@@ -16,6 +16,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+import argparse
 import json
 
 import numpy as np
@@ -25,10 +26,16 @@ from sklearn.metrics import f1_score, roc_auc_score
 
 from src.evaluation.chexbert_scorer import CHEXBERT_LABELS
 from src.pipeline.common import labels_for, load_configs, load_reference_labels, path, set_seed
+from src.xai.encoders import ENCODERS, tagged
 from src.xai.head import train_head, tune_thresholds
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--encoder", choices=list(ENCODERS), default="clip")
+    args = ap.parse_args()
+    enc = ENCODERS[args.encoder]
+
     dcfg, ecfg = load_configs()
     seed = dcfg["project"]["seed"]
     set_seed(seed)
@@ -36,7 +43,7 @@ def main():
 
     feat_dir = path(ecfg["paths"]["features_dir"])
     index = pd.read_csv(feat_dir / "feature_index.csv")
-    tokens = np.load(feat_dir / "clip_patch_tokens.f16.npy", mmap_mode="r")
+    tokens = np.load(feat_dir / enc["tokens"], mmap_mode="r")
     ref = load_reference_labels(ecfg)
 
     tr = np.where(index["split"] == "train")[0]
@@ -64,22 +71,24 @@ def main():
     ckpt_dir = path(ecfg["paths"]["checkpoints_dir"])
     ckpt_dir.mkdir(parents=True, exist_ok=True)
     torch.save({"state_dict": out["head"].state_dict(), "thresholds": thresholds.tolist(),
-                "labels": CHEXBERT_LABELS, "in_dim": int(x_tr.shape[2])}, ckpt_dir / "xai_head.pt")
+                "labels": CHEXBERT_LABELS, "in_dim": int(x_tr.shape[2]), "encoder": args.encoder},
+               ckpt_dir / enc["checkpoint"])
 
     res_dir = path(ecfg["paths"]["results_dir"]) / "s2"
     res_dir.mkdir(parents=True, exist_ok=True)
     summary = {
         "fit_split": "train", "selection_split": "val", "n_train": int(len(tr)), "n_val": int(len(va)),
-        "encoder": ecfg["vlm"]["model_id"] + " :: vision_tower layer -2 (frozen)",
+        "encoder": (ecfg["vlm"]["model_id"] + " :: vision_tower layer -2 (frozen)") if args.encoder == "clip"
+        else enc["description"] + " (frozen)",
         "hyperparameters": xcfg, "seed": seed,
         "best_epoch": out["best_epoch"], "val_macro_auroc": out["best_val_macro_auroc"],
         "val_micro_f1_at_tuned_thresholds": float(f1_score(y_va, p_va >= thresholds, average="micro", zero_division=0)),
         "per_label": per_label, "history": out["history"],
     }
-    with open(res_dir / "head_training.json", "w") as f:
+    with open(res_dir / f"{tagged('head_training', args.encoder)}.json", "w") as f:
         json.dump(summary, f, indent=2)
     print(f"Best epoch {out['best_epoch']}: val macro AUROC {out['best_val_macro_auroc']:.4f}. "
-          f"Saved {ckpt_dir / 'xai_head.pt'}")
+          f"Saved {ckpt_dir / enc['checkpoint']}")
 
 
 if __name__ == "__main__":

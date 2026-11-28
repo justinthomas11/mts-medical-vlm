@@ -86,6 +86,17 @@ def test_gradcam_hidden_layer_equals_class_activation_map():
     assert np.allclose(cam, ref, atol=1e-5)
 
 
+def test_gradcam_infers_rad_dino_grid():
+    """RAD-DINO gives 1369 tokens, so the CAM is 37x37; a non-square token count is rejected (DR-039)."""
+    torch.manual_seed(0)
+    head = PatchTokenHead(in_dim=6, hidden=5, n_classes=2, dropout=0.0).eval()
+    tokens = torch.randn(1369, 6) * 0.01
+    cam = gradcam(head, tokens, class_idx=1, layer="hidden")
+    assert cam.shape == (37, 37)
+    with pytest.raises(ValueError):
+        gradcam(head, torch.randn(1000, 6), 1, layer="hidden")
+
+
 def test_gradcam_rejects_unknown_layer():
     head = PatchTokenHead(in_dim=4, hidden=4, n_classes=1)
     with pytest.raises(ValueError):

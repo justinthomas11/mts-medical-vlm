@@ -10,7 +10,7 @@ label mapping is fixed below before any result is computed. Two reference heatma
 
 Outputs: results/external/nih_bbox_localization.csv and nih_bbox_localization_summary.json
 
-Usage: python src/pipeline/eval_external_localization.py [--limit 20]
+Usage: python src/pipeline/eval_external_localization.py [--limit 20] [--encoder raddino]
 """
 
 import sys
@@ -66,7 +66,7 @@ def main():
     from PIL import Image
 
     from src.evaluation.chexbert_scorer import CHEXBERT_LABELS
-    from src.models.vision_encoder import LlavaMedVisionEncoder
+    from src.xai.encoders import ENCODERS, load_encoder
     from src.pipeline.common import load_configs, path, set_seed
     from src.xai.gradcam import gradcam, upsample
     from src.xai.head import PatchTokenHead
@@ -74,6 +74,7 @@ def main():
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=None, help="first N images (smoke test)")
+    ap.add_argument("--encoder", default="clip", help="clip (DR-034) or raddino (DR-039)")
     args = ap.parse_args()
 
     dcfg, ecfg = load_configs()
@@ -86,13 +87,13 @@ def main():
     if args.limit:
         images = images[: args.limit]
 
-    ckpt = torch.load(path(ecfg["paths"]["checkpoints_dir"]) / "xai_head.pt", map_location="cpu")
+    ckpt = torch.load(path(ecfg["paths"]["checkpoints_dir"]) / ENCODERS[args.encoder]["checkpoint"], map_location="cpu")
     head = PatchTokenHead(in_dim=ckpt["in_dim"], hidden=ecfg["xai"]["head_hidden"], dropout=ecfg["xai"]["head_dropout"])
     head.load_state_dict(ckpt["state_dict"])
     device = "cuda" if torch.cuda.is_available() else "cpu"
     head.to(device).eval()
     thresholds = np.asarray(ckpt["thresholds"])
-    encoder = LlavaMedVisionEncoder(ecfg["vlm"]["model_id"])
+    encoder = load_encoder(args.encoder, ecfg)
     prior = center_prior()
 
     records, missing = [], []
@@ -127,12 +128,12 @@ def main():
 
     out_dir = path(ecfg["paths"]["results_dir"]) / "external"
     out_dir.mkdir(parents=True, exist_ok=True)
-    tag = f"_limit{args.limit}" if args.limit else ""
+    tag = (f"_limit{args.limit}" if args.limit else "") + (f"_{ENCODERS[args.encoder]['tag']}" if args.encoder != "clip" else "")
     df = pd.DataFrame(records)
     df.to_csv(out_dir / f"nih_bbox_localization{tag}.csv", index=False)
     summary = {"dataset": "NIH ChestX-ray14 BBox_List_2017 (CC0)", "n_images": len(images) - len(missing),
                "n_missing_images": len(missing), "label_mapping": NIH_TO_HEAD, "frame": FRAME,
-               "head": "IU-trained S2 head (train split only), unchanged",
+               "head": "IU-trained S2 head (train split only), unchanged", "encoder": ENCODERS[args.encoder]["description"],
                "chance": "mean box area fraction (uniform heatmap)",
                "methods": {}}
     for m, g in df.groupby("method"):

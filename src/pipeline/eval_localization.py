@@ -27,6 +27,7 @@ import torch
 from src.evaluation.chexbert_scorer import CHEXBERT_LABELS
 from src.pipeline.common import load_benchmark, load_configs, load_image, load_reference_labels, path, set_seed
 from src.xai.anatomy import CONDITION_TARGETS, SEG_SIZE, AnatomySegmenter, derive_targets
+from src.xai.encoders import ENCODERS, tagged
 from src.xai.gradcam import gradcam, upsample
 from src.xai.head import PatchTokenHead
 from src.xai.localization import pointing_game_hit, saliency_mass_ratio, summarize
@@ -39,6 +40,7 @@ def main():
     parser.add_argument("--tag", default="")
     parser.add_argument("--cam-layer", choices=["tokens", "hidden"], default=None,
                         help="override xai.cam_layer (val comparisons, DR-029)")
+    parser.add_argument("--encoder", choices=list(ENCODERS), default="clip", help="DR-039")
     args = parser.parse_args()
 
     dcfg, ecfg = load_configs()
@@ -46,11 +48,12 @@ def main():
     cam_layer = args.cam_layer or ecfg["xai"].get("cam_layer", "tokens")
     feat_dir = path(ecfg["paths"]["features_dir"])
     index = pd.read_csv(feat_dir / "feature_index.csv")
-    tokens = np.load(feat_dir / "clip_patch_tokens.f16.npy", mmap_mode="r")
+    enc = ENCODERS[args.encoder]
+    tokens = np.load(feat_dir / enc["tokens"], mmap_mode="r")
     ref = load_reference_labels(ecfg).set_index("uid")
     files = load_benchmark(dcfg).set_index("uid")["primary_image_filename"]
 
-    ckpt = torch.load(path(ecfg["paths"]["checkpoints_dir"]) / "xai_head.pt", map_location="cpu")
+    ckpt = torch.load(path(ecfg["paths"]["checkpoints_dir"]) / enc["checkpoint"], map_location="cpu")
     head = PatchTokenHead(in_dim=ckpt["in_dim"], hidden=ecfg["xai"]["head_hidden"],
                           dropout=ecfg["xai"]["head_dropout"])
     head.load_state_dict(ckpt["state_dict"])
@@ -87,12 +90,13 @@ def main():
 
     out_dir = path(ecfg["paths"]["results_dir"]) / "s2"
     out_dir.mkdir(parents=True, exist_ok=True)
-    suffix = f"{args.split}{'_' + args.tag if args.tag else ''}"
+    suffix = tagged(f"{args.split}{'_' + args.tag if args.tag else ''}", args.encoder)
     pd.DataFrame(records).to_csv(out_dir / f"localization_{suffix}.csv", index=False)
     summary = {"split": args.split, "n_patients_scanned": int(len(rows)),
                "target_definitions": CONDITION_TARGETS, "rim_fraction": ecfg["xai"]["rim_fraction"],
-               "gradcam_layer": {"tokens": "vision_tower layer -2 patch tokens (24x24)",
-                                 "hidden": "head per-token hidden activations (24x24), = CAM"}[cam_layer],
+               "encoder": enc["description"],
+               "gradcam_layer": {"tokens": "encoder patch tokens",
+                                 "hidden": "head per-token hidden activations, = CAM"}[cam_layer],
                "cam_layer": cam_layer,
                "all_positive_pairs": summarize(records),
                "head_predicted_positive_pairs": summarize([r for r in records if r["head_predicted_positive"]])}

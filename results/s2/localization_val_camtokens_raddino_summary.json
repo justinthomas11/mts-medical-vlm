@@ -1,0 +1,139 @@
+{
+  "split": "val",
+  "n_patients_scanned": 366,
+  "target_definitions": {
+    "Cardiomegaly": "heart",
+    "Pleural Effusion": "costophrenic_lower_zone",
+    "Pneumothorax": "pleural_rim",
+    "Enlarged Cardiomediastinum": "mediastinum_aorta",
+    "Fracture": "bony_thorax"
+  },
+  "rim_fraction": 0.06,
+  "encoder": "microsoft/rad-dino-maira-2 (MAIRA-2 encoder), final layer (37x37)",
+  "gradcam_layer": "encoder patch tokens",
+  "cam_layer": "tokens",
+  "all_positive_pairs": {
+    "overall": {
+      "n": 124,
+      "pointing_game": 0.4596774193548387,
+      "pointing_game_ci95": [
+        0.37448868538236924,
+        0.5472895151407781
+      ],
+      "smr": 0.21854242852010253,
+      "chance_area_fraction": 0.10865863676994078
+    },
+    "Cardiomegaly": {
+      "n": 55,
+      "pointing_game": 0.6545454545454545,
+      "pointing_game_ci95": [
+        0.5225365801066263,
+        0.7663746663584595
+      ],
+      "smr": 0.20006001264872877,
+      "chance_area_fraction": 0.07762471979314631
+    },
+    "Pleural Effusion": {
+      "n": 19,
+      "pointing_game": 0.8947368421052632,
+      "pointing_game_ci95": [
+        0.686054495051583,
+        0.9706420586049034
+      ],
+      "smr": 0.5778843024255413,
+      "chance_area_fraction": 0.19744391190378288
+    },
+    "Enlarged Cardiomediastinum": {
+      "n": 28,
+      "pointing_game": 0.03571428571428571,
+      "pointing_game_ci95": [
+        0.00633235649754188,
+        0.17712576118498663
+      ],
+      "smr": 0.04963563158941854,
+      "chance_area_fraction": 0.043497630528041294
+    },
+    "Fracture": {
+      "n": 20,
+      "pointing_game": 0.15,
+      "pointing_game_ci95": [
+        0.05236779195949584,
+        0.36042329588695743
+      ],
+      "smr": 0.17140386942774058,
+      "chance_area_fraction": 0.1959928512573242
+    },
+    "Pneumothorax": {
+      "n": 2,
+      "pointing_game": 0.0,
+      "pointing_game_ci95": [
+        0.0,
+        0.6576280471103807
+      ],
+      "smr": 0.1491418108344078,
+      "chance_area_fraction": 0.15754318237304688
+    }
+  },
+  "head_predicted_positive_pairs": {
+    "overall": {
+      "n": 82,
+      "pointing_game": 0.6097560975609756,
+      "pointing_game_ci95": [
+        0.5015337111477397,
+        0.7081548314702916
+      ],
+      "smr": 0.2560123988404507,
+      "chance_area_fraction": 0.10845398321384336
+    },
+    "Cardiomegaly": {
+      "n": 45,
+      "pointing_game": 0.7333333333333333,
+      "pointing_game_ci95": [
+        0.5896088330282471,
+        0.8403525113994538
+      ],
+      "smr": 0.21397090893652704,
+      "chance_area_fraction": 0.0787445068359375
+    },
+    "Pleural Effusion": {
+      "n": 14,
+      "pointing_game": 1.0,
+      "pointing_game_ci95": [
+        0.7846829880728186,
+        1.0
+      ],
+      "smr": 0.6092818741287503,
+      "chance_area_fraction": 0.19384874616350448
+    },
+    "Enlarged Cardiomediastinum": {
+      "n": 12,
+      "pointing_game": 0.08333333333333333,
+      "pointing_game_ci95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ],
+      "smr": 0.06641951048125823,
+      "chance_area_fraction": 0.04508622487386068
+    },
+    "Fracture": {
+      "n": 10,
+      "pointing_game": 0.2,
+      "pointing_game_ci95": [
+        0.056680947980693314,
+        0.5098431532792765
+      ],
+      "smr": 0.19061978161334991,
+      "chance_area_fraction": 0.1990184783935547
+    },
+    "Pneumothorax": {
+      "n": 1,
+      "pointing_game": 0.0,
+      "pointing_game_ci95": [
+        0.0,
+        0.7934567085261071
+      ],
+      "smr": 0.1311476230621338,
+      "chance_area_fraction": 0.10462188720703125
+    }
+  }
+}

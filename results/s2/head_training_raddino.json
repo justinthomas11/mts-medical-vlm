@@ -1,0 +1,259 @@
+{
+  "fit_split": "train",
+  "selection_split": "val",
+  "n_train": 2566,
+  "n_val": 366,
+  "encoder": "microsoft/rad-dino-maira-2 (MAIRA-2 encoder), final layer (37x37) (frozen)",
+  "hyperparameters": {
+    "head_hidden": 512,
+    "head_dropout": 0.2,
+    "epochs": 30,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "batch_size": 64,
+    "cam_layer": "hidden",
+    "rim_fraction": 0.06
+  },
+  "seed": 42,
+  "best_epoch": 13,
+  "val_macro_auroc": 0.8186208143138476,
+  "val_micro_f1_at_tuned_thresholds": 0.48099027409372236,
+  "per_label": {
+    "Enlarged Cardiomediastinum": {
+      "train_positives": 202,
+      "val_positives": 28,
+      "val_auroc": 0.7498943364327979,
+      "threshold": 0.6599999999999999
+    },
+    "Cardiomegaly": {
+      "train_positives": 305,
+      "val_positives": 55,
+      "val_auroc": 0.8588132125109617,
+      "threshold": 0.6
+    },
+    "Lung Opacity": {
+      "train_positives": 359,
+      "val_positives": 57,
+      "val_auroc": 0.8179185828649292,
+      "threshold": 0.8099999999999999
+    },
+    "Lung Lesion": {
+      "train_positives": 123,
+      "val_positives": 16,
+      "val_auroc": 0.615,
+      "threshold": 0.7699999999999999
+    },
+    "Edema": {
+      "train_positives": 68,
+      "val_positives": 4,
+      "val_auroc": 0.9488950276243093,
+      "threshold": 0.8099999999999999
+    },
+    "Consolidation": {
+      "train_positives": 23,
+      "val_positives": 6,
+      "val_auroc": 0.8453703703703703,
+      "threshold": 0.6599999999999999
+    },
+    "Pneumonia": {
+      "train_positives": 85,
+      "val_positives": 15,
+      "val_auroc": 0.8112060778727445,
+      "threshold": 0.5099999999999999
+    },
+    "Atelectasis": {
+      "train_positives": 241,
+      "val_positives": 40,
+      "val_auroc": 0.8593558282208589,
+      "threshold": 0.7499999999999999
+    },
+    "Pneumothorax": {
+      "train_positives": 24,
+      "val_positives": 2,
+      "val_auroc": 0.8241758241758241,
+      "threshold": 0.30999999999999994
+    },
+    "Pleural Effusion": {
+      "train_positives": 123,
+      "val_positives": 19,
+      "val_auroc": 0.9432731685120582,
+      "threshold": 0.8899999999999999
+    },
+    "Pleural Other": {
+      "train_positives": 54,
+      "val_positives": 9,
+      "val_auroc": 0.8440709617180205,
+      "threshold": 0.7799999999999999
+    },
+    "Fracture": {
+      "train_positives": 89,
+      "val_positives": 20,
+      "val_auroc": 0.7261560693641619,
+      "threshold": 0.71
+    },
+    "Support Devices": {
+      "train_positives": 113,
+      "val_positives": 13,
+      "val_auroc": 0.8110699498801482,
+      "threshold": 0.8599999999999999
+    },
+    "No Finding": {
+      "train_positives": 988,
+      "val_positives": 138,
+      "val_auroc": 0.8054919908466818,
+      "threshold": 0.4499999999999999
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.2007897516664636,
+      "val_macro_auroc": 0.6989337781619375
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.0796967371311024,
+      "val_macro_auroc": 0.7457795889023126
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.9979533711542679,
+      "val_macro_auroc": 0.7589645795136309
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.9192129344746923,
+      "val_macro_auroc": 0.7827843603388993
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.8942726044011878,
+      "val_macro_auroc": 0.7954935910088314
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.8399593877495032,
+      "val_macro_auroc": 0.795705922045823
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.8263492960532196,
+      "val_macro_auroc": 0.8034213031573502
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.8005346596612656,
+      "val_macro_auroc": 0.8056306340348841
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.7784630849504508,
+      "val_macro_auroc": 0.8078386781979129
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.7585545258882542,
+      "val_macro_auroc": 0.8102590102961988
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.7413430121013733,
+      "val_macro_auroc": 0.8028280862125554
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.7256326597831441,
+      "val_macro_auroc": 0.8147592309196628
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.7201483755119128,
+      "val_macro_auroc": 0.8186208143138476
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.6909056190903634,
+      "val_macro_auroc": 0.8110419888461137
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.6737211402374975,
+      "val_macro_auroc": 0.8149951360848727
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.6637100175034694,
+      "val_macro_auroc": 0.8169096563898604
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.6531687457396105,
+      "val_macro_auroc": 0.8126461585214447
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.6436046281087612,
+      "val_macro_auroc": 0.8130374760000866
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.6337959209597863,
+      "val_macro_auroc": 0.8125472584996393
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.6230509335513423,
+      "val_macro_auroc": 0.8143751948711164
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.6152907882643601,
+      "val_macro_auroc": 0.8120622406172345
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.6072969956966647,
+      "val_macro_auroc": 0.8148495086666893
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.6087263360305959,
+      "val_macro_auroc": 0.8145848099839149
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.6025641046272807,
+      "val_macro_auroc": 0.8146075980866093
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.5953519519705932,
+      "val_macro_auroc": 0.8157742035207842
+    },
+    {
+      "epoch": 26,
+      "train_loss": 0.5955834122997471,
+      "val_macro_auroc": 0.8153884876428193
+    },
+    {
+      "epoch": 27,
+      "train_loss": 0.5889096920692819,
+      "val_macro_auroc": 0.815358896030469
+    },
+    {
+      "epoch": 28,
+      "train_loss": 0.5928226220635632,
+      "val_macro_auroc": 0.8152787294731583
+    },
+    {
+      "epoch": 29,
+      "train_loss": 0.588187207584723,
+      "val_macro_auroc": 0.8155305250988645
+    },
+    {
+      "epoch": 30,
+      "train_loss": 0.5832267747850782,
+      "val_macro_auroc": 0.8154921048798212
+    }
+  ]
+}

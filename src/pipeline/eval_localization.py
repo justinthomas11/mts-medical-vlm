@@ -5,6 +5,9 @@ For every patient in the split and every CheXbert-positive reference observation
 anatomical target (src/xai/anatomy.py), the Grad-CAM heatmap for that class is scored against
 the target compartment mask. Heatmaps and masks share the padded-square frame (512 px).
 
+Each pair is also scored with a content-free centre-Gaussian prior (sigma = 1/4 side, as in the NIH test,
+DR-034), reported as `center_prior_pairs` so heart-centred targets can be judged against it (DR-039).
+
 Outputs: results/s2/localization_<split>.csv and results/s2/localization_<split>_summary.json
 
 Usage: python src/pipeline/eval_localization.py --split test [--limit 20 --tag smoke20]
@@ -30,6 +33,7 @@ from src.xai.anatomy import CONDITION_TARGETS, SEG_SIZE, AnatomySegmenter, deriv
 from src.xai.encoders import ENCODERS, tagged
 from src.xai.gradcam import gradcam, upsample
 from src.xai.head import PatchTokenHead
+from src.pipeline.eval_external_localization import center_prior
 from src.xai.localization import pointing_game_hit, saliency_mass_ratio, summarize
 
 
@@ -61,6 +65,7 @@ def main():
     thresholds = np.asarray(ckpt["thresholds"])
 
     segmenter = AnatomySegmenter()
+    prior = center_prior(SEG_SIZE)
     rows = np.where(index["split"] == args.split)[0]
     if args.limit:
         rows = rows[: args.limit]
@@ -84,6 +89,7 @@ def main():
                 "hit": pointing_game_hit(heat, mask), "smr": saliency_mass_ratio(heat, mask),
                 "mask_area_fraction": float(mask.mean()), "head_prob": float(probs[c]),
                 "head_predicted_positive": bool(probs[c] >= thresholds[c]),
+                "prior_hit": pointing_game_hit(prior, mask), "prior_smr": saliency_mass_ratio(prior, mask),
             })
         if n % 50 == 0:
             print(f"  {n + 1}/{len(rows)} patients, {len(records)} (patient, condition) pairs")
@@ -99,7 +105,8 @@ def main():
                                  "hidden": "head per-token hidden activations, = CAM"}[cam_layer],
                "cam_layer": cam_layer,
                "all_positive_pairs": summarize(records),
-               "head_predicted_positive_pairs": summarize([r for r in records if r["head_predicted_positive"]])}
+               "head_predicted_positive_pairs": summarize([r for r in records if r["head_predicted_positive"]]),
+               "center_prior_pairs": summarize([{**r, "hit": r["prior_hit"], "smr": r["prior_smr"]} for r in records])}
     with open(out_dir / f"localization_{suffix}_summary.json", "w") as f:
         json.dump(summary, f, indent=2)
     overall = summary["all_positive_pairs"].get("overall", {})

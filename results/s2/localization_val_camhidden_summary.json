@@ -9,7 +9,8 @@
     "Fracture": "bony_thorax"
   },
   "rim_fraction": 0.06,
-  "gradcam_layer": "head per-token hidden activations (24x24), = CAM",
+  "encoder": "LLaVA-Med CLIP ViT-L/14-336 vision tower, layer -2 (24x24)",
+  "gradcam_layer": "head per-token hidden activations, = CAM",
   "cam_layer": "hidden",
   "all_positive_pairs": {
     "overall": {
@@ -133,6 +134,68 @@
       ],
       "smr": 0.21004530787467957,
       "chance_area_fraction": 0.2104644775390625
+    }
+  },
+  "center_prior_pairs": {
+    "overall": {
+      "n": 124,
+      "pointing_game": 0.5645161290322581,
+      "pointing_game_ci95": [
+        0.4766059129009367,
+        0.6485489662620275
+      ],
+      "smr": 0.18999334930218295,
+      "chance_area_fraction": 0.10865863676994078
+    },
+    "Cardiomegaly": {
+      "n": 55,
+      "pointing_game": 0.5818181818181818,
+      "pointing_game_ci95": [
+        0.4503286833116465,
+        0.7026243295228107
+      ],
+      "smr": 0.16843879218111163,
+      "chance_area_fraction": 0.07762471979314631
+    },
+    "Pleural Effusion": {
+      "n": 19,
+      "pointing_game": 0.6842105263157895,
+      "pointing_game_ci95": [
+        0.4601001017506463,
+        0.846358289955714
+      ],
+      "smr": 0.329232598231957,
+      "chance_area_fraction": 0.19744391190378288
+    },
+    "Enlarged Cardiomediastinum": {
+      "n": 28,
+      "pointing_game": 0.17857142857142858,
+      "pointing_game_ci95": [
+        0.0787838582943011,
+        0.355917915485911
+      ],
+      "smr": 0.08792340302833072,
+      "chance_area_fraction": 0.043497630528041294
+    },
+    "Fracture": {
+      "n": 20,
+      "pointing_game": 0.95,
+      "pointing_game_ci95": [
+        0.7638641064874331,
+        0.9911187805671268
+      ],
+      "smr": 0.25454876876574545,
+      "chance_area_fraction": 0.1959928512573242
+    },
+    "Pneumothorax": {
+      "n": 2,
+      "pointing_game": 0.5,
+      "pointing_game_ci95": [
+        0.09452865480086614,
+        0.9054713451991339
+      ],
+      "smr": 0.24339585849709527,
+      "chance_area_fraction": 0.15754318237304688
     }
   }
 }

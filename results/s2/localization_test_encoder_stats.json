@@ -1,0 +1,235 @@
+{
+  "split": "test",
+  "cam": "camhidden",
+  "bootstrap": "patients resampled, B=2000, seed 42",
+  "subsets": {
+    "all_pairs": {
+      "n_pairs": 207,
+      "pointing_game": {
+        "raddino": 0.5797101449275363,
+        "clip": 0.2028985507246377,
+        "prior": 0.5845410628019324
+      },
+      "raddino_minus_clip": {
+        "delta": 0.37681159420289856,
+        "ci95": [
+          0.30434782608695654,
+          0.4558823529411764
+        ],
+        "p_value": 0.0,
+        "n_boxes": 207,
+        "n_images": 166
+      },
+      "raddino_minus_prior": {
+        "delta": -0.004830917874396157,
+        "ci95": [
+          -0.08252427184466016,
+          0.07983111941792921
+        ],
+        "p_value": 0.953,
+        "n_boxes": 207,
+        "n_images": 166
+      },
+      "clip_minus_prior": {
+        "delta": -0.3816425120772947,
+        "ci95": [
+          -0.4607854432095419,
+          -0.3014354066985646
+        ],
+        "p_value": 0.0,
+        "n_boxes": 207,
+        "n_images": 166
+      }
+    },
+    "Cardiomegaly": {
+      "n_pairs": 104,
+      "pointing_game": {
+        "raddino": 0.7980769230769231,
+        "clip": 0.11538461538461539,
+        "prior": 0.7403846153846154
+      },
+      "raddino_minus_clip": {
+        "delta": 0.6826923076923077,
+        "ci95": [
+          0.5865384615384616,
+          0.7692307692307693
+        ],
+        "p_value": 0.0,
+        "n_boxes": 104,
+        "n_images": 104
+      },
+      "raddino_minus_prior": {
+        "delta": 0.05769230769230771,
+        "ci95": [
+          -0.05769230769230771,
+          0.1826923076923076
+        ],
+        "p_value": 0.393,
+        "n_boxes": 104,
+        "n_images": 104
+      },
+      "clip_minus_prior": {
+        "delta": -0.625,
+        "ci95": [
+          -0.7307692307692308,
+          -0.5096153846153846
+        ],
+        "p_value": 0.0,
+        "n_boxes": 104,
+        "n_images": 104
+      }
+    },
+    "Enlarged Cardiomediastinum": {
+      "n_pairs": 53,
+      "pointing_game": {
+        "raddino": 0.11320754716981132,
+        "clip": 0.0,
+        "prior": 0.1509433962264151
+      },
+      "raddino_minus_clip": {
+        "delta": 0.11320754716981132,
+        "ci95": [
+          0.03773584905660377,
+          0.20754716981132076
+        ],
+        "p_value": 0.004,
+        "n_boxes": 53,
+        "n_images": 53
+      },
+      "raddino_minus_prior": {
+        "delta": -0.037735849056603765,
+        "ci95": [
+          -0.169811320754717,
+          0.09433962264150944
+        ],
+        "p_value": 0.684,
+        "n_boxes": 53,
+        "n_images": 53
+      },
+      "clip_minus_prior": {
+        "delta": -0.1509433962264151,
+        "ci95": [
+          -0.2641509433962264,
+          -0.05660377358490566
+        ],
+        "p_value": 0.0,
+        "n_boxes": 53,
+        "n_images": 53
+      }
+    },
+    "Fracture": {
+      "n_pairs": 21,
+      "pointing_game": {
+        "raddino": 0.19047619047619047,
+        "clip": 0.38095238095238093,
+        "prior": 0.9047619047619048
+      },
+      "raddino_minus_clip": {
+        "delta": -0.19047619047619047,
+        "ci95": [
+          -0.4285714285714286,
+          0.09523809523809523
+        ],
+        "p_value": 0.211,
+        "n_boxes": 21,
+        "n_images": 21
+      },
+      "raddino_minus_prior": {
+        "delta": -0.7142857142857143,
+        "ci95": [
+          -0.9047619047619047,
+          -0.5238095238095237
+        ],
+        "p_value": 0.0,
+        "n_boxes": 21,
+        "n_images": 21
+      },
+      "clip_minus_prior": {
+        "delta": -0.5238095238095238,
+        "ci95": [
+          -0.7619047619047619,
+          -0.33333333333333326
+        ],
+        "p_value": 0.0,
+        "n_boxes": 21,
+        "n_images": 21
+      }
+    },
+    "Pleural Effusion": {
+      "n_pairs": 26,
+      "pointing_game": {
+        "raddino": 0.9230769230769231,
+        "clip": 0.8461538461538461,
+        "prior": 0.5769230769230769
+      },
+      "raddino_minus_clip": {
+        "delta": 0.07692307692307698,
+        "ci95": [
+          -0.11538461538461531,
+          0.2692307692307693
+        ],
+        "p_value": 0.534,
+        "n_boxes": 26,
+        "n_images": 26
+      },
+      "raddino_minus_prior": {
+        "delta": 0.34615384615384626,
+        "ci95": [
+          0.15384615384615385,
+          0.5384615384615385
+        ],
+        "p_value": 0.002,
+        "n_boxes": 26,
+        "n_images": 26
+      },
+      "clip_minus_prior": {
+        "delta": 0.2692307692307693,
+        "ci95": [
+          0.038461538461538436,
+          0.5
+        ],
+        "p_value": 0.034,
+        "n_boxes": 26,
+        "n_images": 26
+      }
+    },
+    "Pneumothorax": {
+      "n_pairs": 3,
+      "pointing_game": {
+        "raddino": 1.0,
+        "clip": 0.0,
+        "prior": 0.6666666666666666
+      },
+      "raddino_minus_clip": {
+        "delta": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "p_value": 0.0,
+        "n_boxes": 3,
+        "n_images": 3
+      },
+      "raddino_minus_prior": {
+        "delta": 0.33333333333333337,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "p_value": 0.603,
+        "n_boxes": 3,
+        "n_images": 3
+      },
+      "clip_minus_prior": {
+        "delta": -0.6666666666666666,
+        "ci95": [
+          -1.0,
+          0.0
+        ],
+        "p_value": 0.076,
+        "n_boxes": 3,
+        "n_images": 3
+      }
+    }
+  }
+}

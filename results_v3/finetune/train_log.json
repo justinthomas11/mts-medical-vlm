@@ -1,0 +1,293 @@
+{
+  "model_id": "chaoyinshe/llava-med-v1.5-mistral-7b-hf",
+  "quant": "fp16",
+  "recipe": "v3",
+  "config": {
+    "rag_fraction": 0.5,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lr": 0.0001,
+    "grad_accum": 8,
+    "epochs": 2,
+    "eval_every": 107,
+    "val_loss_patients": 60,
+    "train_projector": true,
+    "sampling": "rare_finding",
+    "sampling_cap": 5.0,
+    "select": "generation",
+    "select_patients": 100,
+    "select_min_distinct": 0.5,
+    "adapter_dir": "llava_med_lora_v3"
+  },
+  "n_train_examples": 2566,
+  "n_train_rag": 1299,
+  "n_val_loss_examples": 60,
+  "total_optimizer_steps": 642,
+  "trainable_params": 62922752,
+  "history": [
+    {
+      "step": 0,
+      "val_loss": 1.760190488398075,
+      "elapsed_s": 0.0
+    },
+    {
+      "step": 107,
+      "val_loss": 0.8351838860660792,
+      "elapsed_s": 4135.251864910126
+    },
+    {
+      "step": 214,
+      "val_loss": 0.7330805318430066,
+      "elapsed_s": 7996.61771273613
+    },
+    {
+      "step": 321,
+      "val_loss": 0.7088925081615647,
+      "elapsed_s": 11945.303108930588
+    },
+    {
+      "step": 428,
+      "val_loss": 0.7082454480230809,
+      "elapsed_s": 15903.939974069595
+    },
+    {
+      "step": 535,
+      "val_loss": 0.6968033596252402,
+      "elapsed_s": 19820.800019025803
+    },
+    {
+      "step": 642,
+      "val_loss": 0.7003851275891065,
+      "elapsed_s": 23788.418236255646
+    }
+  ],
+  "selection": [
+    {
+      "candidate": "zero_shot",
+      "step": 0,
+      "findings_micro_f1": 0.10638297872340426,
+      "macro_f1_14": 0.10432090077410273,
+      "distinct_ratio": 0.93,
+      "n_predicted_findings": 26,
+      "eligible": true,
+      "score": 0.10638297872340426,
+      "examples": [
+        {
+          "uid": 153,
+          "report": "FINDINGS: The right central venous catheter is in a stable position. There is no nasogastric tube visible in this image. The heart size appears to be normal. The prominent interstitial markings of the right upper lobe are present. There are no focal air space consolidations. No pleural effusions or pneumothoraces are visible. The hilar and mediastinal contours are unchanged. Normal pulmonary vascularity is observed.\nIMPRESSION: No acute abnormality. Stable chest."
+        },
+        {
+          "uid": 255,
+          "report": "FINDINGS: The heart appears to be normal in size. The mediastinum is unremarkable. The lungs are clear and expanded.\nIMPRESSION: No active disease is visible in this chest radiograph."
+        },
+        {
+          "uid": 260,
+          "report": "FINDINGS: The heart appears to be normal in size and contour. There is no mediastinal widening. The lungs are clear bilaterally, with no pleural effusion or pneumothorax. The ribs and spine are intact.\nIMPRESSION: No acute cardiopulmonary abnormalities are visible in this chest radiograph."
+        },
+        {
+          "uid": 279,
+          "report": "FINDINGS: The chest radiograph shows a normal cardiomediastinal contour. There is no focal consolidation, pleural effusion, or pneumothorax identified. The visualized osseous structures and upper abdomen are unremarkable.\nIMPRESSION: 1. No radiographic evidence of acute thoracic [REDACTED]."
+        },
+        {
+          "uid": 291,
+          "report": "FINDINGS: The lungs appear to be clear without any focal consolidation, effusion, or pneumothorax. The heart size is normal, and the bony thorax appears unremarkable.\nIMPRESSION: Based on the image, there are no acute cardiopulmonary abnormalities visible."
+        }
+      ]
+    },
+    {
+      "candidate": "step_107",
+      "step": 107,
+      "findings_micro_f1": 0.05673758865248227,
+      "macro_f1_14": 0.03043525102348632,
+      "distinct_ratio": 0.16,
+      "n_predicted_findings": 73,
+      "eligible": false,
+      "score": -Infinity,
+      "examples": [
+        {
+          "uid": 153,
+          "report": "FINDINGS: The heart is normal in size. The mediastinum is stable. The lungs are clear.\nIMPRESSION: No acute disease."
+        },
+        {
+          "uid": 255,
+          "report": "FINDINGS: The heart is normal in size. The mediastinum is unremarkable. The lungs are clear.\nIMPRESSION: No acute disease."
+        },
+        {
+          "uid": 260,
+          "report": "FINDINGS: The heart is normal in size and contour. There is no mediastinal widening. The lungs are clear bilaterally. No pleural effusion or pneumothorax. [REDACTED] are intact.\nIMPRESSION: No acute cardiopulmonary abnormalities."
+        },
+        {
+          "uid": 279,
+          "report": "FINDINGS: The heart is normal in size. The mediastinum is unremarkable. The lungs are clear.\nIMPRESSION: No acute disease."
+        },
+        {
+          "uid": 291,
+          "report": "FINDINGS: The heart is normal in size. The mediastinum is stable. The lungs are clear.\nIMPRESSION: No acute disease."
+        }
+      ]
+    },
+    {
+      "candidate": "step_214",
+      "step": 214,
+      "findings_micro_f1": 0.19753086419753085,
+      "macro_f1_14": 0.023265306122448978,
+      "distinct_ratio": 0.07,
+      "n_predicted_findings": 94,
+      "eligible": false,
+      "score": -Infinity,
+      "examples": [
+        {
+          "uid": 153,
+          "report": "FINDINGS: The heart and lungs have [REDACTED] in the interval. Both lungs are clear and expanded. Heart and mediastinum normal.\nIMPRESSION: No active disease."
+        },
+        {
+          "uid": 255,
+          "report": "FINDINGS: The heart and lungs have [REDACTED] in the interval. Both lungs are clear and expanded. Heart and mediastinum normal.\nIMPRESSION: No active disease."
+        },
+        {
+          "uid": 260,
+          "report": "FINDINGS: The heart and lungs have [REDACTED] in the interval. Both lungs are clear and expanded. Heart and mediastinum normal.\nIMPRESSION: No active disease."
+        },
+        {
+          "uid": 279,
+          "report": "FINDINGS: The heart and lungs have [REDACTED] in the interval. Both lungs are clear and expanded. Heart and mediastinum normal.\nIMPRESSION: No active disease."
+        },
+        {
+          "uid": 291,
+          "report": "FINDINGS: The heart and lungs have [REDACTED] in the interval. Both lungs are clear and expanded. Heart and mediastinum normal.\nIMPRESSION: No active disease."
+        }
+      ]
+    },
+    {
+      "candidate": "step_321",
+      "step": 321,
+      "findings_micro_f1": 0.10852713178294573,
+      "macro_f1_14": 0.06295287459671021,
+      "distinct_ratio": 0.26,
+      "n_predicted_findings": 61,
+      "eligible": false,
+      "score": -Infinity,
+      "examples": [
+        {
+          "uid": 153,
+          "report": "FINDINGS: The heart size is normal. The lungs are clear. There are no focal air space consolidations. No pleural effusions or pneumothoraces. The hilar and mediastinal contours are unchanged. Normal pulmonary vascularity.\nIMPRESSION: No acute abnormality."
+        },
+        {
+          "uid": 255,
+          "report": "FINDINGS: The heart and lungs have [REDACTED] in the interval. Both lungs are clear and expanded. Heart and mediastinum normal.\nIMPRESSION: No active disease."
+        },
+        {
+          "uid": 260,
+          "report": "FINDINGS: The heart is normal in size and contour. There is no mediastinal widening. The lungs are clear bilaterally. No pleural effusion or pneumothorax. [REDACTED] are intact.\nIMPRESSION: No acute cardiopulmonary abnormalities."
+        },
+        {
+          "uid": 279,
+          "report": "FINDINGS: The heart and lungs have [REDACTED] in the interval. Both lungs are clear and expanded. Heart and mediastinum normal.\nIMPRESSION: No active disease."
+        },
+        {
+          "uid": 291,
+          "report": "FINDINGS: The lungs are clear. There is no pleural effusion or pneumothorax. The heart and mediastinum are normal. The skeletal structures are normal.\nIMPRESSION: No acute pulmonary disease."
+        }
+      ]
+    },
+    {
+      "candidate": "step_428",
+      "step": 428,
+      "findings_micro_f1": 0.05714285714285714,
+      "macro_f1_14": 0.07340150672141002,
+      "distinct_ratio": 0.27,
+      "n_predicted_findings": 72,
+      "eligible": false,
+      "score": -Infinity,
+      "examples": [
+        {
+          "uid": 153,
+          "report": "FINDINGS: The heart size is normal. The lungs are clear. There are no focal airspace consolidations. No pleural effusions or pneumothoraces. The hilar and mediastinal contours are unchanged. Normal pulmonary vascularity.\nIMPRESSION: No acute abnormality."
+        },
+        {
+          "uid": 255,
+          "report": "FINDINGS: The heart is normal in size. The mediastinum is unremarkable. The lungs are clear.\nIMPRESSION: No acute disease."
+        },
+        {
+          "uid": 260,
+          "report": "FINDINGS: The heart is normal in size. The mediastinum is stable. The lungs are clear.\nIMPRESSION: No acute disease."
+        },
+        {
+          "uid": 279,
+          "report": "FINDINGS: The heart is normal in size. The mediastinum is unremarkable. The lungs are clear.\nIMPRESSION: No acute disease."
+        },
+        {
+          "uid": 291,
+          "report": "FINDINGS: The heart is normal in size. The mediastinum is stable. The lungs are clear.\nIMPRESSION: No acute disease."
+        }
+      ]
+    },
+    {
+      "candidate": "step_535",
+      "step": 535,
+      "findings_micro_f1": 0.04819277108433735,
+      "macro_f1_14": 0.056200257880930145,
+      "distinct_ratio": 0.34,
+      "n_predicted_findings": 15,
+      "eligible": false,
+      "score": -Infinity,
+      "examples": [
+        {
+          "uid": 153,
+          "report": "FINDINGS: The heart size is normal. The mediastinum is unremarkable. The lungs are clear.\nIMPRESSION: No acute disease."
+        },
+        {
+          "uid": 255,
+          "report": "FINDINGS: The heart is normal in size. The mediastinum is unremarkable. The lungs are clear.\nIMPRESSION: No acute disease."
+        },
+        {
+          "uid": 260,
+          "report": "FINDINGS: The heart is normal in size. The mediastinum is unremarkable. The lungs are clear.\nIMPRESSION: No acute disease."
+        },
+        {
+          "uid": 279,
+          "report": "FINDINGS: The heart is normal in size. The mediastinum is unremarkable. The lungs are clear.\nIMPRESSION: No acute disease."
+        },
+        {
+          "uid": 291,
+          "report": "FINDINGS: The heart is normal in size. The mediastinum is unremarkable. There is no pleural effusion, pneumothorax, or focal airspace disease. Mild degenerative changes are present in the spine.\nIMPRESSION: No acute cardiopulmonary abnormality."
+        }
+      ]
+    },
+    {
+      "candidate": "step_642",
+      "step": 642,
+      "findings_micro_f1": 0.046511627906976744,
+      "macro_f1_14": 0.05578319985099646,
+      "distinct_ratio": 0.28,
+      "n_predicted_findings": 18,
+      "eligible": false,
+      "score": -Infinity,
+      "examples": [
+        {
+          "uid": 153,
+          "report": "FINDINGS: The heart size is normal. The lungs are clear. There are no focal airspace consolidations. No pleural effusions or pneumothoraces. The hilar and mediastinal contours are unchanged. Normal pulmonary vascularity.\nIMPRESSION: No acute abnormality."
+        },
+        {
+          "uid": 255,
+          "report": "FINDINGS: The heart is normal in size. The mediastinum is unremarkable. The lungs are clear.\nIMPRESSION: No acute disease."
+        },
+        {
+          "uid": 260,
+          "report": "FINDINGS: The heart is normal in size. The mediastinum is unremarkable. The lungs are clear.\nIMPRESSION: No acute disease."
+        },
+        {
+          "uid": 279,
+          "report": "FINDINGS: The heart is normal in size. The mediastinum is unremarkable. The lungs are clear.\nIMPRESSION: No acute disease."
+        },
+        {
+          "uid": 291,
+          "report": "FINDINGS: The heart is normal in size. The mediastinum is unremarkable. There is no pleural effusion, pneumothorax, or focal airspace disease. Mild degenerative changes are present in the spine.\nIMPRESSION: No acute cardiopulmonary abnormality."
+        }
+      ]
+    }
+  ],
+  "selected": "zero_shot",
+  "finished": true
+}

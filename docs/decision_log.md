@@ -455,3 +455,11 @@ Institution: Christ University, Bangalore (M.Tech Data Science Dissertation)
 - Caveats: MAIRA-2 writes only the FINDINGS section while references join findings and impression; S2 Grad-CAM explains LLaVA-Med's encoder, not MAIRA-2, so explainability is not credited to MAIRA-2 in the MTS.
 - Alternatives Considered: CheXagent (training data may include IU X-Ray / OpenI; not confirmed), LLaVA-Rad (sources not fully listed, custom code).
 - Run: `notebooks/kaggle_maira2.ipynb` (transformers 4.51.3, HF_TOKEN Kaggle secret, 3-patient smoke test first) -> `results_maira2/`.
+
+## Decision Record 036: LoRA v3 Outcome - Zero-Shot Retained, Fine-Tuning Closed
+- Date: 2026-11-29
+- Status: Accepted
+- Context: The v3 recipe (DR-032) ran on Kaggle (T4x2, 6.94 h, 642 optimizer steps, 62.9 M trainable parameters incl. the projector). Checkpoints were scored every 107 steps on greedy S1 generations for 100 val patients (CheXbert findings micro-F1, No Finding excluded; eligible only if distinct-report ratio >= 0.5). The base model (adapter disabled) competed as `zero_shot`.
+- Result (val, from results_v3/finetune/train_log.json): zero-shot findings-F1 0.106, macro-F1 0.104, distinct 0.93. Every checkpoint was ineligible (distinct 0.07-0.34) and none had higher macro-F1 (best 0.073 at step 428). Step 214 reached findings-F1 0.198 but with distinct 0.07, i.e. a near-constant report - the guard rejected exactly the collapse it was built for. Val loss fell monotonically (1.760 -> 0.697 at step 535) while generation diversity and macro-F1 got worse, so token loss is not a usable selection signal here.
+- Decision: zero-shot LLaVA-Med stays the base model for all reported stages; no v3 test generation was run (test untouched). Fine-tuning on IU X-Ray is closed as a negative result: with 2,566 highly repetitive reports, LoRA (with or without rare-finding oversampling and a trainable projector) converges to templates. Further capacity goes to the stronger chest-specific model (DR-035) instead.
+- Paper: reported as a second, sharper negative result (loss improves while reports collapse; the generation-based guard catches it).

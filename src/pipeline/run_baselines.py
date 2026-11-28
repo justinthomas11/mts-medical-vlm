@@ -64,6 +64,8 @@ def main():
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", choices=["val", "test"], default="test")
+    ap.add_argument("--retrieval", default="s1", help="results subfolder with retrieval_<split>.csv; "
+                    "e.g. rag_raddino (DR-040) writes only generations_<split>_retrieval_top1_rag_raddino.jsonl")
     args = ap.parse_args()
 
     dcfg, ecfg = load_configs()
@@ -77,14 +79,17 @@ def main():
     normal_only = ref.index[(ref["No Finding"] == 1) & (ref[findings].sum(axis=1) == 0)]
     template = most_frequent_report(train.loc[train["uid"].isin(normal_only), "target_report"].fillna("").tolist())
     res = path(ecfg["paths"]["results_dir"])
-    retrieval = pd.read_csv(res / "s1" / f"retrieval_{args.split}.csv")
+    retrieval = pd.read_csv(res / args.retrieval / f"retrieval_{args.split}.csv")
     k = ecfg["rag"]["k"]
     assert set(retrieval[[f"retrieved_uid_{j + 1}" for j in range(k)]].to_numpy().ravel()) <= train_uids
     uids = df.loc[df["split"] == args.split, "uid"].astype(int).tolist()
 
     out_dir = res / "baselines"
     out_dir.mkdir(parents=True, exist_ok=True)
-    for name, recs in baseline_records(args.split, uids, reports, retrieval, template, k, template_any).items():
+    records = baseline_records(args.split, uids, reports, retrieval, template, k, template_any)
+    if args.retrieval != "s1":   # only the retrieval-dependent baseline changes
+        records = {f"retrieval_top1_{args.retrieval}": records["retrieval_top1"]}
+    for name, recs in records.items():
         p = out_dir / f"generations_{args.split}_{name}.jsonl"
         with open(p, "w", encoding="utf-8") as f:
             for r in recs:

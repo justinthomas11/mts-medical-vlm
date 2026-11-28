@@ -1,0 +1,150 @@
+{
+  "generations": "results\\baselines\\generations_test_retrieval_top1_rag_raddino.jsonl",
+  "split": "test",
+  "n_reports": 734,
+  "empty_report_rate": 0.0,
+  "clinical": {
+    "n_reports": 734,
+    "micro_14": {
+      "precision": 0.343046357615894,
+      "recall": 0.31896551724137934,
+      "f1": 0.3305679642629228
+    },
+    "macro_14": {
+      "precision": 0.21104559420300192,
+      "recall": 0.1647082671136379,
+      "f1": 0.17978590940342173
+    },
+    "micro_5": {
+      "precision": 0.21578947368421053,
+      "recall": 0.17446808510638298,
+      "f1": 0.19294117647058823
+    },
+    "macro_5": {
+      "precision": 0.22904306220095694,
+      "recall": 0.15762541806020067,
+      "f1": 0.1833982911283862
+    },
+    "example_f1_14": 0.33971605899398816,
+    "exact_match_14": 0.29427792915531337,
+    "per_label": {
+      "Enlarged Cardiomediastinum": {
+        "precision": 0.1875,
+        "recall": 0.16981132075471697,
+        "f1": 0.1782178217821782,
+        "support": 53,
+        "predicted_positive": 48
+      },
+      "Cardiomegaly": {
+        "precision": 0.23157894736842105,
+        "recall": 0.21153846153846154,
+        "f1": 0.22110552763819097,
+        "support": 104,
+        "predicted_positive": 95
+      },
+      "Lung Opacity": {
+        "precision": 0.2753623188405797,
+        "recall": 0.18627450980392157,
+        "f1": 0.2222222222222222,
+        "support": 102,
+        "predicted_positive": 69
+      },
+      "Lung Lesion": {
+        "precision": 0.21739130434782608,
+        "recall": 0.125,
+        "f1": 0.15873015873015872,
+        "support": 40,
+        "predicted_positive": 23
+      },
+      "Edema": {
+        "precision": 0.25,
+        "recall": 0.19230769230769232,
+        "f1": 0.21739130434782608,
+        "support": 26,
+        "predicted_positive": 20
+      },
+      "Consolidation": {
+        "precision": 0.25,
+        "recall": 0.1,
+        "f1": 0.14285714285714285,
+        "support": 10,
+        "predicted_positive": 4
+      },
+      "Pneumonia": {
+        "precision": 0.15,
+        "recall": 0.10714285714285714,
+        "f1": 0.125,
+        "support": 28,
+        "predicted_positive": 20
+      },
+      "Atelectasis": {
+        "precision": 0.16363636363636364,
+        "recall": 0.13043478260869565,
+        "f1": 0.14516129032258066,
+        "support": 69,
+        "predicted_positive": 55
+      },
+      "Pneumothorax": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 3,
+        "predicted_positive": 0
+      },
+      "Pleural Effusion": {
+        "precision": 0.25,
+        "recall": 0.15384615384615385,
+        "f1": 0.19047619047619047,
+        "support": 26,
+        "predicted_positive": 16
+      },
+      "Pleural Other": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 13,
+        "predicted_positive": 3
+      },
+      "Fracture": {
+        "precision": 0.2222222222222222,
+        "recall": 0.09523809523809523,
+        "f1": 0.13333333333333333,
+        "support": 21,
+        "predicted_positive": 9
+      },
+      "Support Devices": {
+        "precision": 0.2857142857142857,
+        "recall": 0.2222222222222222,
+        "f1": 0.25,
+        "support": 36,
+        "predicted_positive": 28
+      },
+      "No Finding": {
+        "precision": 0.4712328767123288,
+        "recall": 0.6120996441281139,
+        "f1": 0.5325077399380805,
+        "support": 281,
+        "predicted_positive": 365
+      }
+    }
+  },
+  "hallucination_rate": 0.7769230769230769,
+  "ece": 0.10208252238224991,
+  "confidence_source": "none (confidence = 1.0)",
+  "lexical": {
+    "bleu_1": 0.35459420079408976,
+    "bleu_2": 0.22771486956061393,
+    "bleu_3": 0.15689013985341102,
+    "bleu_4": 0.11261542171884309,
+    "rouge_l": 0.3176969117265889
+  },
+  "latency_s_mean": 0.0,
+  "copy_overlap": {
+    "mean_4gram": 1.0,
+    "share_over_half_copied": 1.0
+  },
+  "radgraph": {
+    "radgraph_f1": 0.2767715117873356,
+    "reward_level": "partial"
+  }
+}

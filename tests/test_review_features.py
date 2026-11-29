@@ -44,3 +44,17 @@ def test_cv_aurc_is_deterministic_and_uses_signal():
     a = cv_aurc(X, risk, ridge_scorer(["x", "y", "z"], 1.0), seed=42)
     assert a == cv_aurc(X, risk, ridge_scorer(["x", "y", "z"], 1.0), seed=42)
     assert a < risk.mean()
+
+
+def test_scorer_from_spec_rebuilds_single_and_ridge():
+    import numpy as np
+
+    from src.pipeline.tune_review_flag import scorer_from_spec
+    from src.uncertainty.review_features import FEATURES, LinearRiskModel
+
+    X = np.random.default_rng(0).normal(size=(20, len(FEATURES)))
+    col = FEATURES.index("retr_disagree")
+    s = scorer_from_spec({"type": "single:retr_disagree", "sign": -1.0})
+    assert np.allclose(s(X), -X[:, col])
+    m = LinearRiskModel(FEATURES, 1.0).fit(X, X[:, 0])
+    assert np.allclose(scorer_from_spec(m.to_dict())(X), m.score(X))

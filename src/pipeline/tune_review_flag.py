@@ -8,6 +8,9 @@ Reads only saved outputs (no model, no GPU):
 Writes results/s3/review_flag_v2_selection.json, review_flagger_v2.json, review_flag_v2_<split>.json.
 
 Usage: python src/pipeline/tune_review_flag.py [--apply-test] [--stage s0]
+       python src/pipeline/tune_review_flag.py --apply-spec results/s3/review_flagger_v2.json
+  --apply-spec: no selection or fitting; applies an already fixed flag (spec + threshold) to the test
+  outputs of the current results dir (e.g. MTS_RESULTS_DIR=results_s1raddino, DR-043).
   --stage s0: for a model run without retrieval (MAIRA-2, DR-035); the copy feature is then 0 for every
   report, and the retrieved-report features still use the S1 retrieval of the same patient.
 """
@@ -30,7 +33,14 @@ from src.evaluation.clinical_metrics import clinical_efficacy
 from src.pipeline.common import labels_for, load_configs, load_reference_labels, path
 from src.uncertainty.consensus import ReviewFlagger
 from src.uncertainty.review_features import (FEATURES, LinearRiskModel, aurc, cv_aurc, retrieved_label_stats,
-                                             ridge_scorer)
+                                             ridge_scorer, single_feature_scorer)
+
+
+def scorer_from_spec(spec: dict):
+    """Rebuild a saved flag's score function (single signed feature or ridge); v1 specs are not supported."""
+    if spec["type"].startswith("single:"):
+        return single_feature_scorer(FEATURES.index(spec["type"].split(":", 1)[1]), float(spec["sign"]))(None, None)
+    return LinearRiskModel.from_dict(spec).score
 
 
 def feature_table(ecfg, split: str, ref: pd.DataFrame, stage: str = "s1"):
@@ -91,11 +101,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply-test", action="store_true", help="apply the val-selected flag to test (once)")
     ap.add_argument("--stage", choices=["s0", "s1"], default="s1", help="generations folder (s0 for MAIRA-2)")
+    ap.add_argument("--apply-spec", default=None, help="fixed flag spec to apply to test, no fitting")
     args = ap.parse_args()
     dcfg, ecfg = load_configs()
     seed, budget = dcfg["project"]["seed"], ecfg["uncertainty"].get("review_budget", 0.2)
     ref = load_reference_labels(ecfg)
     out_dir = path(ecfg["paths"]["results_dir"]) / "s3"
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    if args.apply_spec:
+        spec = json.loads(path(args.apply_spec).read_text())
+        _, Xt, rt, ytt, ypt = feature_table(ecfg, "test", ref, args.stage)
+        rep = flag_report(scorer_from_spec(spec)(Xt), spec["threshold"], rt, ytt, ypt)
+        rep.update({"selected": spec["type"], "spec_from": args.apply_spec})
+        (out_dir / "review_flag_v2_test.json").write_text(json.dumps(rep, indent=2))
+        print("test:", {k: round(v, 4) if isinstance(v, float) else v for k, v in rep.items()})
+        return
 
     _, Xv, rv, ytv, ypv = feature_table(ecfg, "val", ref, args.stage)
     candidates = {"v1_entropy+disagreement_percentiles": v1_scorer}

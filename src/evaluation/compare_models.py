@@ -7,6 +7,7 @@ RadGraph F1 (B = 2,000 patient resamples, seed 42). Undefined metrics are report
 
 Output: <model-dir>/comparison_<split>.json
 Usage:  python src/evaluation/compare_models.py --model-dir results_maira2 --name MAIRA-2 --split test
+        python src/evaluation/compare_models.py --model-dir results_s1raddino --stage s1 --name "LLaVA-Med S1 (RAD-DINO RAG)"
 """
 
 import sys
@@ -58,6 +59,7 @@ def main():
     ap.add_argument("--name", default="MAIRA-2")
     ap.add_argument("--split", choices=["val", "test"], default="test")
     ap.add_argument("--n-boot", type=int, default=2000)
+    ap.add_argument("--stage", default="s0", help="subfolder of --model-dir (s1 for results_s1raddino, DR-043)")
     args = ap.parse_args()
 
     dcfg, ecfg = load_configs()
@@ -65,7 +67,7 @@ def main():
     base = path(ecfg["paths"]["results_dir"])
     model_dir = path(args.model_dir)
 
-    systems = {args.name: load_system(model_dir / "s0", args.split)}
+    systems = {args.name: load_system(model_dir / args.stage, args.split)}
     for name, (folder, pattern) in COMPARATORS.items():
         systems[name] = load_system(base / folder, pattern.format(split=args.split))
     uids = sorted(set.intersection(*(set(rep.index) for rep, _ in systems.values())))

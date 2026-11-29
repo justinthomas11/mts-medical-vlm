@@ -6,7 +6,8 @@ M.Tech Data Science dissertation, Christ University, Bangalore.
 
 > **Status:** Phases I–II complete; S0–S3 evaluated on the 734 held-out test patients. Phase III added trivial
 > baselines, validation-selected revisions, an external localization test on NIH radiologist boxes, two
-> (rejected) LoRA fine-tuning recipes, and MAIRA-2 as a second base model (run in progress).
+> (rejected) LoRA fine-tuning recipes, MAIRA-2 as a second base model, and a Grad-CAM head and retriever on
+> MAIRA-2's chest-specific image encoder (RAD-DINO).
 
 > **Disclaimer:** This is a research project. It is not a medical device and must not be used for clinical decisions.
 
@@ -112,6 +113,26 @@ flags 14.9% of reports (example F1 0.248 flagged vs 0.353 kept); AURC 0.629 vs 0
 
 **External localization** (DR-034, NIH ChestX-ray14, 984 radiologist boxes, `results/external/`): hidden-layer
 Grad-CAM Pointing Game 0.279 vs chance 0.076 and a centre prior 0.215; the prior wins only on cardiomegaly.
+
+**MAIRA-2** (DR-035, DR-038, `results_maira2/`): same patients, inputs and scorer, no retrieval.
+
+| System | micro-F1 | macro-F1 | RadGraph F1 | Hallucination | ECE | MTS (E = 0) |
+|---|---|---|---|---|---|---|
+| LLaVA-Med S1 (+RAG) | 0.309 | 0.089 | 0.291 | 0.848 | 0.103 | 0.277 |
+| MAIRA-2 | 0.494 | 0.354 | 0.217 | 0.482 | 0.076 | 0.359 |
+| MAIRA-2 + uncertainty | 0.494 | 0.354 | 0.217 | 0.482 | 0.039 | 0.364 |
+
+MAIRA-2 minus S1: macro-F1 +0.265 [0.197, 0.315], micro-F1 +0.185, hallucination −0.366 (all p < 0.001);
+RadGraph −0.074, also against findings-only references (0.231 vs 0.288). Its review flag (re-selected on val)
+has AURC 0.411 vs 0.523 for keeping everything.
+
+**RAD-DINO Grad-CAM head** (DR-039, `results/s2/*_raddino*`, `results/external/*raddino*`, `*_encoder_stats.json`):
+val macro AUROC 0.819 (CLIP 0.745). Pointing Game on IU test 0.580 vs CLIP 0.203, but a content-free centre prior
+scores 0.585 there (IU targets are heart-centred organ masks). On the 984 NIH boxes: 0.564 vs CLIP 0.279 vs prior
+0.215, above CLIP on every label. RAD-DINO's pretraining images include NIH ChestX-ray14 (unlabelled).
+
+**RAD-DINO retrieval** (DR-040, `results/rag_raddino/`): adopted on val (0.3156 vs 0.3090); copy-top-1 with it
+reaches micro-F1 0.331 and macro-F1 0.180 (+0.050 / +0.059 vs CLIP retrieval), above LLaVA-Med S1 on macro-F1.
 
 **Fine-tuning** (DR-030–032, DR-036, `results_v2/`, `results_v3/`): two LoRA recipes lowered validation loss but
 collapsed toward template reports; the zero-shot model was kept both times.
@@ -230,9 +251,17 @@ python src/evaluation/bootstrap_ci.py --split test
 python src/pipeline/tune_review_flag.py --apply-test        # review flag v2 (DR-028)
 python src/evaluation/build_ablation.py --split test --loc-tag camhidden
 python src/pipeline/run_baselines.py && python src/evaluation/compare_baselines.py --split test   # DR-033
-python src/evaluation/findings_only_eval.py --split test --system "LLaVA-Med S1=results/s1/generations_test.jsonl"  # DR-037
+python src/evaluation/findings_only_eval.py --split test --system "LLaVA-Med S1=results/s1/generations_test.jsonl" --system "MAIRA-2=results_maira2/s0/generations_test.jsonl"  # DR-037
 python src/evaluation/external_localization_stats.py        # after notebooks/kaggle_nih_external.ipynb (DR-034)
 python src/evaluation/compare_models.py --model-dir results_maira2 --name MAIRA-2   # after notebooks/kaggle_maira2.ipynb
+python src/evaluation/build_model_comparison.py --model-dir results_maira2 --name MAIRA-2
+python src/evaluation/model_calibration_stats.py --model-dir results_maira2         # DR-038
+# RAD-DINO (DR-039/040; GPU for feature extraction)
+python src/pipeline/extract_features.py --only raddino && python src/pipeline/train_xai_head.py --encoder raddino
+python src/pipeline/eval_localization.py --split test --encoder raddino && python src/evaluation/localization_stats.py
+python src/evaluation/external_encoder_stats.py              # after kaggle_nih_external.ipynb
+python src/pipeline/build_rag.py --image-encoder raddino && python src/pipeline/run_baselines.py --retrieval rag_raddino
+python src/evaluation/compare_retrievers.py --split test
 ```
 GPU notebooks: `kaggle_v2_finetune.ipynb` / `kaggle_v3_finetune.ipynb` (LoRA, DR-030/032),
 `kaggle_maira2.ipynb` (DR-035; needs the gated model licence and an `HF_TOKEN` Kaggle secret).
@@ -251,8 +280,9 @@ GPU notebooks: `kaggle_v2_finetune.ipynb` / `kaggle_v3_finetune.ipynb` (LoRA, DR
 - [x] Final S0–S3 ablation table and MTS on test, with bootstrap CIs
 - [x] Baselines, review flag v2, hidden-layer Grad-CAM, NIH external localization test
 - [x] LoRA fine-tuning (two recipes, both rejected on validation)
-- [ ] MAIRA-2 second base model (Kaggle run in progress)
-- [ ] Dissertation and conference paper
+- [x] MAIRA-2 second base model; RAD-DINO Grad-CAM head and retrieval
+- [x] Conference paper (6 pages)
+- [ ] Dissertation
 
 ---
 

@@ -1,0 +1,18 @@
+{
+  "split": "test",
+  "n_patients": 734,
+  "n_boot": 2000,
+  "seed": 42,
+  "convention": "delta = ECE(sample agreement) minus ECE(confidence 1.0)",
+  "agreement_minus_none": {
+    "ece": {
+      "delta": -0.036901518100428146,
+      "ci95": [
+        -0.04091134682755934,
+        -0.03094589334371356
+      ],
+      "p_value": 0.0,
+      "n_boot": 2000
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "cv_aurc_val": {
+    "v1_entropy+disagreement_percentiles": 0.4349185464232313,
+    "single:entropy": 0.46712519318096796,
+    "single:disagreement": 0.4255942172957778,
+    "single:copy": 0.5489291702638593,
+    "single:n_tokens": 0.48521699730021534,
+    "single:n_positive": 0.5753513267965626,
+    "single:pred_normal": 0.4998994219491405,
+    "single:retr_score": 0.45517437599386373,
+    "single:retr_disagree": 0.46682207644541474,
+    "single:retr_mismatch": 0.4991060553765397,
+    "ridge_all_l2=1": 0.39754442346947927,
+    "ridge_all_l2=10": 0.3987911414982067,
+    "ridge_all_l2=100": 0.4059102297918094
+  },
+  "selected": "ridge_all_l2=1",
+  "val_full_coverage_risk": 0.5427305845338632,
+  "folds": 5,
+  "seed": 42
+}

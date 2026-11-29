@@ -1,0 +1,11 @@
+{
+  "n": 734,
+  "flag_rate": 0.1880108991825613,
+  "example_f1_unflagged": 0.5206615532118888,
+  "example_f1_flagged": 0.28799171842650106,
+  "micro_f1_all": 0.49416342412451364,
+  "micro_f1_unflagged": 0.5518867924528302,
+  "aurc": 0.4114115270172737,
+  "full_coverage_risk": 0.52308291163877,
+  "selected": "ridge_all_l2=1"
+}

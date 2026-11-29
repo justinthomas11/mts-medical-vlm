@@ -1,0 +1,146 @@
+{
+  "generations": "results_maira2/s0/generations_test.jsonl",
+  "split": "test",
+  "n_reports": 734,
+  "empty_report_rate": 0.0,
+  "clinical": {
+    "n_reports": 734,
+    "micro_14": {
+      "precision": 0.5219178082191781,
+      "recall": 0.46921182266009853,
+      "f1": 0.49416342412451364
+    },
+    "macro_14": {
+      "precision": 0.48764439663841175,
+      "recall": 0.30587249036204284,
+      "f1": 0.3544501335322431
+    },
+    "micro_5": {
+      "precision": 0.6240601503759399,
+      "recall": 0.35319148936170214,
+      "f1": 0.45108695652173914
+    },
+    "macro_5": {
+      "precision": 0.587012987012987,
+      "recall": 0.36478260869565216,
+      "f1": 0.4396500549285928
+    },
+    "example_f1_14": 0.47691708836123,
+    "exact_match_14": 0.40735694822888285,
+    "per_label": {
+      "Enlarged Cardiomediastinum": {
+        "precision": 0.08,
+        "recall": 0.03773584905660377,
+        "f1": 0.05128205128205128,
+        "support": 53,
+        "predicted_positive": 25
+      },
+      "Cardiomegaly": {
+        "precision": 0.696969696969697,
+        "recall": 0.4423076923076923,
+        "f1": 0.5411764705882353,
+        "support": 104,
+        "predicted_positive": 66
+      },
+      "Lung Opacity": {
+        "precision": 0.6341463414634146,
+        "recall": 0.2549019607843137,
+        "f1": 0.36363636363636365,
+        "support": 102,
+        "predicted_positive": 41
+      },
+      "Lung Lesion": {
+        "precision": 0.3448275862068966,
+        "recall": 0.25,
+        "f1": 0.2898550724637681,
+        "support": 40,
+        "predicted_positive": 29
+      },
+      "Edema": {
+        "precision": 0.5833333333333334,
+        "recall": 0.2692307692307692,
+        "f1": 0.3684210526315789,
+        "support": 26,
+        "predicted_positive": 12
+      },
+      "Consolidation": {
+        "precision": 0.5714285714285714,
+        "recall": 0.4,
+        "f1": 0.47058823529411764,
+        "support": 10,
+        "predicted_positive": 7
+      },
+      "Pneumonia": {
+        "precision": 0.5555555555555556,
+        "recall": 0.17857142857142858,
+        "f1": 0.2702702702702703,
+        "support": 28,
+        "predicted_positive": 9
+      },
+      "Atelectasis": {
+        "precision": 0.5,
+        "recall": 0.17391304347826086,
+        "f1": 0.25806451612903225,
+        "support": 69,
+        "predicted_positive": 24
+      },
+      "Pneumothorax": {
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5,
+        "support": 3,
+        "predicted_positive": 1
+      },
+      "Pleural Effusion": {
+        "precision": 0.5833333333333334,
+        "recall": 0.5384615384615384,
+        "f1": 0.56,
+        "support": 26,
+        "predicted_positive": 24
+      },
+      "Pleural Other": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 13,
+        "predicted_positive": 3
+      },
+      "Fracture": {
+        "precision": 0.16666666666666666,
+        "recall": 0.09523809523809523,
+        "f1": 0.12121212121212122,
+        "support": 21,
+        "predicted_positive": 12
+      },
+      "Support Devices": {
+        "precision": 0.5862068965517241,
+        "recall": 0.4722222222222222,
+        "f1": 0.5230769230769231,
+        "support": 36,
+        "predicted_positive": 29
+      },
+      "No Finding": {
+        "precision": 0.5245535714285714,
+        "recall": 0.8362989323843416,
+        "f1": 0.644718792866941,
+        "support": 281,
+        "predicted_positive": 448
+      }
+    }
+  },
+  "hallucination_rate": 0.48226950354609927,
+  "ece": 0.0759050214091086,
+  "confidence_source": "none (confidence = 1.0)",
+  "lexical": {
+    "bleu_1": 0.2584241984711462,
+    "bleu_2": 0.1458194172289275,
+    "bleu_3": 0.08897931613671269,
+    "bleu_4": 0.05659329103090515,
+    "rouge_l": 0.24039181121586872
+  },
+  "latency_s_mean": 4.387046321525886,
+  "radgraph": {
+    "radgraph_f1": 0.21726722120328276,
+    "reward_level": "partial"
+  }
+}

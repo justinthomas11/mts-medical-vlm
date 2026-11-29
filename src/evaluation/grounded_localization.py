@@ -149,6 +149,10 @@ def main():
         table.to_csv(d / "maira2_grounded_boxes.csv", index=False)
     out = stats(table)
     out["n_missing_reports"] = int(table["missing_report"].sum())
+    gpath = d / "maira2_grounded_nih.jsonl"
+    if gpath.exists():   # how many reports needed the truncated-phrase fallback (DR-044 amendment)
+        status = [json.loads(l).get("parse_status", "ok") for l in gpath.read_text(encoding="utf-8").splitlines() if l.strip()]
+        out["parse_status_counts"] = {k: status.count(k) for k in ("ok", "trimmed", "failed")}
     (d / "maira2_grounded_stats.json").write_text(json.dumps(out, indent=2))
     for name, s in out["subsets"].items():
         print(f"{name:24s} n={s['n_boxes']:4d}", {k: round(v, 3) for k, v in s["rates"].items()})

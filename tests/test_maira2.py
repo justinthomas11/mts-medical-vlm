@@ -49,3 +49,20 @@ def test_generate_plumbing_entropy_and_samples():
     assert r.n_tokens == 3                                  # up to and including the first EOS
     assert abs(r.mean_token_entropy - torch.log(torch.tensor(10.0)).item()) < 1e-5
     assert len(r.samples) == 3 and g.processor.indication == "Cough."
+
+
+class _GroundProc:
+    phrase_start_token, phrase_end_token = "<obj>", "</obj>"
+
+    def convert_output_to_plaintext_or_grounded_sequence(self, text):
+        assert text.count("<obj>") == text.count("</obj>")    # MAIRA-2's parser asserts on an unclosed phrase
+        return [(p.split("</obj>")[0], None) for p in text.split("<obj>")[1:]]
+
+
+def test_parse_grounded_trims_unclosed_trailing_phrase():
+    from src.models.maira2 import parse_grounded
+
+    pr = _GroundProc()
+    assert parse_grounded(pr, "<obj>A.</obj><obj>B.</obj>") == ([("A.", None), ("B.", None)], "ok")
+    assert parse_grounded(pr, "<obj>A.</obj><obj>B cut") == ([("A.", None)], "trimmed")
+    assert parse_grounded(pr, "<obj>cut off") == ([], "failed")

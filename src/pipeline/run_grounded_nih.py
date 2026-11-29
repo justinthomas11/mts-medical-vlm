@@ -60,11 +60,13 @@ def main():
                 break
             img = Image.open(data_dir / "images" / name)
             t0 = time.perf_counter()
-            text, sentences = gen.generate_grounded(img)
+            text, sentences, info = gen.generate_grounded(img)
             f.write(json.dumps({"image": name, "width": img.size[0], "height": img.size[1], "text": text,
                                 "sentences": [[s, [list(b) for b in bx]] for s, bx in sentences],
                                 "latency_s": time.perf_counter() - t0}) + "\n")
             f.flush()
+            if info["parse_status"] != "ok":
+                print(f"  {name}: parse {info['parse_status']} ({info['n_new_tokens']} new tokens)", flush=True)
             if n % 50 == 0:
                 print(f"  {n + 1}/{len(todo)} | {name} | {sentences[:3]}", flush=True)
 

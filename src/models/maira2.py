@@ -39,6 +39,23 @@ def clean_indication(text) -> Optional[str]:
     return s if s.endswith(".") else s + "."
 
 
+def parse_grounded(processor, text: str):
+    """Parse a grounded MAIRA-2 output; returns (parsed, status). MAIRA-2's own parser asserts when a phrase
+    is opened but never closed (a report cut off by max_new_tokens). Then the unclosed trailing phrase is
+    dropped and the rest parsed ("trimmed"); if nothing parses, the report counts as having no grounded
+    sentences ("failed"), so its findings score as misses (DR-044 amendment)."""
+    start = getattr(processor, "phrase_start_token", "<obj>")
+    t, status = text, "ok"
+    while True:
+        try:
+            return processor.convert_output_to_plaintext_or_grounded_sequence(t), status
+        except (AssertionError, ValueError, IndexError):
+            cut = t.rfind(start)
+            t, status = (t[:cut].rstrip() if cut >= 0 else ""), "trimmed"
+            if not t:
+                return [], "failed"
+
+
 class Maira2Generator:
     def __init__(self, model_id: str = MAIRA2_ID, max_new_tokens: int = 300, device_map: str = "auto"):
         from transformers import AutoModelForCausalLM, AutoProcessor
@@ -95,8 +112,9 @@ class Maira2Generator:
 
     @torch.no_grad()
     def generate_grounded(self, image: Image.Image, indication: Optional[str] = None, max_new_tokens: int = 450):
-        """Grounded reporting (DR-044): returns (raw text, [(sentence, [box, ...] or []), ...]) with each box
-        as (x0, y0, x1, y1) mapped back to the ORIGINAL image by the processor (model-card procedure)."""
+        """Grounded reporting (DR-044): returns (raw text, [(sentence, [box, ...] or []), ...], info) with each
+        box as (x0, y0, x1, y1) mapped back to the ORIGINAL image by the processor (model-card procedure);
+        info = {"parse_status": ok|trimmed|failed, "n_new_tokens": int}."""
         width, height = image.size
         inputs = self.processor.format_and_preprocess_reporting_input(
             current_frontal=image.convert("L"), current_lateral=None, prior_frontal=None,
@@ -108,7 +126,7 @@ class Maira2Generator:
         out = self.model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False, num_beams=1,
                                   pad_token_id=self.pad_token_id, eos_token_id=self.eos_token_id, use_cache=True)
         text = self.processor.decode(out[0, prompt_len:], skip_special_tokens=True).lstrip()
-        parsed = self.processor.convert_output_to_plaintext_or_grounded_sequence(text)
+        parsed, status = parse_grounded(self.processor, text)
         if isinstance(parsed, str):
             parsed = [(parsed, None)]
         sentences = []
@@ -117,4 +135,4 @@ class Maira2Generator:
             mapped = [tuple(float(v) for v in self.processor.adjust_box_for_original_image_size(
                           b, width=width, height=height)) for b in (boxes or [])]
             sentences.append((sentence, mapped))
-        return text, sentences
+        return text, sentences, {"parse_status": status, "n_new_tokens": int(out.shape[1] - prompt_len)}

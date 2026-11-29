@@ -91,3 +91,30 @@ class Maira2Generator:
             result.samples_latency_s = time.perf_counter() - t0
             result.samples = [self._decode(s[prompt_len:]) for s in sampled]
         return result
+
+
+    @torch.no_grad()
+    def generate_grounded(self, image: Image.Image, indication: Optional[str] = None, max_new_tokens: int = 450):
+        """Grounded reporting (DR-044): returns (raw text, [(sentence, [box, ...] or []), ...]) with each box
+        as (x0, y0, x1, y1) mapped back to the ORIGINAL image by the processor (model-card procedure)."""
+        width, height = image.size
+        inputs = self.processor.format_and_preprocess_reporting_input(
+            current_frontal=image.convert("L"), current_lateral=None, prior_frontal=None,
+            indication=indication, technique=None, comparison=None, prior_report=None,
+            return_tensors="pt", get_grounding=True)
+        device = next(self.model.parameters()).device
+        inputs = {k: (v.to(device, torch.float16) if v.is_floating_point() else v.to(device)) for k, v in inputs.items()}
+        prompt_len = inputs["input_ids"].shape[1]
+        out = self.model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False, num_beams=1,
+                                  pad_token_id=self.pad_token_id, eos_token_id=self.eos_token_id, use_cache=True)
+        text = self.processor.decode(out[0, prompt_len:], skip_special_tokens=True).lstrip()
+        parsed = self.processor.convert_output_to_plaintext_or_grounded_sequence(text)
+        if isinstance(parsed, str):
+            parsed = [(parsed, None)]
+        sentences = []
+        for item in parsed:
+            sentence, boxes = (item, None) if isinstance(item, str) else (item[0], item[1])
+            mapped = [tuple(float(v) for v in self.processor.adjust_box_for_original_image_size(
+                          b, width=width, height=height)) for b in (boxes or [])]
+            sentences.append((sentence, mapped))
+        return text, sentences

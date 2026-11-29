@@ -526,3 +526,25 @@ Institution: Christ University, Bangalore (M.Tech Data Science Dissertation)
 - Date: 2026-11-29
 - Status: Accepted as a revision (DR-040 adopted RAD-DINO retrieval on val; this is the regeneration DR-040 allowed)
 - Decision: `notebooks/kaggle_s1_raddino.ipynb` reruns LLaVA-Med S1 on the 734 test patients with the retrieved reports of results/rag_raddino/retrieval_test.csv (alpha 0.25), with the same prompt, RAG layout, FP16 and greedy decoding as S1, plus 5 samples (T 0.7, top-p 0.9) for the S3 layer. Outputs go to results_s1raddino/; the reported S1 files are not touched. No val generation: flag v2 (retrieved-report disagreement) needs no fitting, and nothing is tuned on these outputs. Compared with the original S1 by paired bootstrap (B = 2,000, seed 42).
+
+## Decision Record 044: MAIRA-2 Grounded Reports as Report-Level Explanations (NIH Boxes)
+- Date: 2026-11-29
+- Status: Accepted (rules fixed before any grounded output was generated)
+- Context: the Grad-CAM heads (DR-016, DR-039) explain an image encoder through a separate classifier, not the report a model writes. MAIRA-2 can attach boxes to each sentence it writes (grounded reporting), which explains the report itself.
+- Decision: `run_grounded_nih.py` generates one greedy grounded report per NIH boxed image (880 images; frontal only, no indication, max 450 new tokens as on the model card), boxes mapped to original pixels with the processor's `adjust_box_for_original_image_size`. `grounded_localization.py` scores each of the 984 radiologist boxes: a sentence mentions an NIH finding if it matches that finding's fixed pattern and is not negated; the box is a hit if the centre of a box attached to a mentioning sentence lies inside it, so an unmentioned finding counts as a miss. Secondary: hit using any grounded sentence's boxes (finding-agnostic) and the mention rate. Compared on the same boxes with the RAD-DINO hidden-layer Grad-CAM (DR-039) and the centre prior, paired image bootstrap (B = 2,000, seed 42). IU X-Ray is not used here (its targets are heart-centred organ masks, DR-039).
+- Caveat carried over: MAIRA-2's encoder pretraining includes NIH images (unlabelled, DR-039); its grounded training data (MS-CXR, PadChest, USMix) do not include NIH boxes as far as the model card states.
+
+## Decision Record 045: GREEN Clinical-Error Score
+- Date: 2026-11-29
+- Status: Accepted (procedure fixed before any GREEN output)
+- Context: RadGraph F1 favours systems that copy IU training reports (DR-037/038); a clinically grounded error count is needed to tell wording from errors.
+- Decision: GREEN (StanfordAIMI/GREEN-radllama2-7b, unchanged package defaults: greedy, batch 8, max length 2048, FP16) scores the DR-037 findings-only pairs (633 test patients) for LLaVA-Med S1, the constant report, copy-top-1 with CLIP and with RAD-DINO retrieval, MAIRA-2, and LLaVA-Med S1 with RAD-DINO retrieval if that run (DR-043) is complete. An empty candidate findings section is passed as "No findings reported." Two single-GPU shards (GREEN starts torch.distributed when it sees two GPUs). Primary: mean GREEN and MAIRA-2 minus each system (paired patient bootstrap, B = 2,000, seed 42); also mean counts of each significant error type.
+
+## Decision Record 046: External Report-Generation Test Set (ReXGradient-160K) - Pending Access
+- Date: 2026-11-29
+- Status: Proposed. ReXGradient-160K (rajpurkarlab, Hugging Face, gated, licence "other") is multi-site US data released in 2025, after MAIRA-2, so it cannot be in MAIRA-2's training data. Its images come only as a 155 GB split archive (deid_png.part00-09), so a test subset must be streamed and filtered on Kaggle. Before any download: the user accepts the dataset terms, the licence is read for permitted use, and the subset (test split, frontal views, a fixed random sample of 500 studies, seed 42) is fixed here. Systems: MAIRA-2 and LLaVA-Med S0 (zero-shot) and S1 with the IU train index (cross-site retrieval), scored by the unchanged pipeline.
+
+## Decision Record 047: Blinded Radiologist Reader Study
+- Date: 2026-11-29
+- Status: Accepted (materials built before any rating)
+- Decision: 50 test patients sampled with seed 42, stratified 25 abnormal / 25 normal by the curated IU tag; for each, the reports of MAIRA-2, LLaVA-Med S1 and copy-top-1 (RAD-DINO) in a per-patient random order, labelled only A/B/C. The reader sees the frontal image and the indication, not the reference report. Per report: number of clinically significant false findings, number of clinically significant missed findings, and overall acceptability (1 = unusable ... 5 = could be signed as is). The key linking letters to systems is kept apart from the reading sheet. Analysis: mean per system and paired differences (patient bootstrap, B = 2,000, seed 42).

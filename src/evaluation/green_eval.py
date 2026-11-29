@@ -116,10 +116,14 @@ def main():
     pairs = shard(build_pairs(systems, refs), args.shard, args.n_shards)
     tag = f"_limit{args.limit}" if args.limit else ""
     out = out_dir / f"green_{args.split}_shard{args.shard}{tag}.csv"
+    # pairs scored in ANY full shard file are skipped, so a later run with an extra system (which re-shards the
+    # pairs) only scores the new system's pairs
+    prev_files = [out] if args.limit else [f for f in out_dir.glob(f"green_{args.split}_shard*.csv") if "limit" not in f.name]
     done = set()
-    if out.exists():
-        prev = pd.read_csv(out)
-        done = set(zip(prev["system"], prev["uid"]))
+    for f in prev_files:
+        if f.exists():
+            prev = pd.read_csv(f)
+            done |= set(zip(prev["system"], prev["uid"]))
     todo = [p for p in pairs if (p[0], p[1]) not in done][: args.limit]
     print(f"shard {args.shard}/{args.n_shards}: {len(pairs)} pairs, {len(done)} done, {len(todo)} to score", flush=True)
     if not todo:

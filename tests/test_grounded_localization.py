@@ -42,3 +42,12 @@ def test_per_box_table_and_alignment():
     assert w["raddino_gradcam"].tolist() == [True, False] and w["center_prior"].tolist() == [False, True]
     with pytest.raises(ValueError):
         attach_heatmap_hits(t, rad.iloc[::-1])
+
+
+def test_parse_status_from_stored_or_text():
+    from src.evaluation.grounded_localization import parse_status
+
+    assert parse_status({"parse_status": "trimmed"}) == "trimmed"
+    assert parse_status({"text": "<obj>A.</obj>", "sentences": [["A.", []]]}) == "ok"
+    assert parse_status({"text": "<obj>A.</obj><obj>B", "sentences": [["A.", []]]}) == "trimmed"
+    assert parse_status({"text": "<obj>B", "sentences": []}) == "failed"

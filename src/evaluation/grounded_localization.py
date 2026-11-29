@@ -46,6 +46,17 @@ NEGATION = re.compile(r"^\s*no\b|\bwithout\b|\bnegative for\b|\bno evidence of\b
 Box = Sequence[float]
 
 
+def parse_status(record: Dict) -> str:
+    """Stored status, or (runs before it was stored) derived from the raw text: an unclosed <obj> phrase
+    means the report was cut off and its tail dropped ("trimmed")."""
+    if "parse_status" in record:
+        return record["parse_status"]
+    if not record.get("sentences"):
+        return "failed"
+    t = record.get("text", "")
+    return "ok" if t.count("<obj>") == t.count("</obj>") else "trimmed"
+
+
 def mentions(sentence: str, nih_label: str) -> bool:
     s = sentence.lower()
     return bool(re.search(PATTERNS[nih_label], s)) and not NEGATION.search(s)
@@ -151,7 +162,7 @@ def main():
     out["n_missing_reports"] = int(table["missing_report"].sum())
     gpath = d / "maira2_grounded_nih.jsonl"
     if gpath.exists():   # how many reports needed the truncated-phrase fallback (DR-044 amendment)
-        status = [json.loads(l).get("parse_status", "ok") for l in gpath.read_text(encoding="utf-8").splitlines() if l.strip()]
+        status = [parse_status(json.loads(l)) for l in gpath.read_text(encoding="utf-8").splitlines() if l.strip()]
         out["parse_status_counts"] = {k: status.count(k) for k in ("ok", "trimmed", "failed")}
     (d / "maira2_grounded_stats.json").write_text(json.dumps(out, indent=2))
     for name, s in out["subsets"].items():

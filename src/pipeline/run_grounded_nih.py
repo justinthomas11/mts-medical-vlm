@@ -63,7 +63,7 @@ def main():
             text, sentences, info = gen.generate_grounded(img)
             f.write(json.dumps({"image": name, "width": img.size[0], "height": img.size[1], "text": text,
                                 "sentences": [[s, [list(b) for b in bx]] for s, bx in sentences],
-                                "latency_s": time.perf_counter() - t0}) + "\n")
+                                "latency_s": time.perf_counter() - t0, **info}) + "\n")
             f.flush()
             if info["parse_status"] != "ok":
                 print(f"  {name}: parse {info['parse_status']} ({info['n_new_tokens']} new tokens)", flush=True)

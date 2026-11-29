@@ -1,0 +1,411 @@
+{
+  "bootstrap": "images resampled, B=2000, seed 42",
+  "subsets": {
+    "all_boxes": {
+      "n_boxes": 984,
+      "rates": {
+        "grounded_hit": 0.23678861788617886,
+        "grounded_any_sentence": 0.45223577235772355,
+        "mentioned_with_box": 0.4105691056910569,
+        "raddino_gradcam": 0.5640243902439024,
+        "center_prior": 0.21544715447154472
+      },
+      "grounded_minus_raddino": {
+        "delta": -0.3272357723577235,
+        "ci95": [
+          -0.36226665634375704,
+          -0.29387197113882335
+        ],
+        "p_value": 0.0,
+        "n_boxes": 984,
+        "n_images": 880
+      },
+      "grounded_minus_prior": {
+        "delta": 0.021341463414634138,
+        "ci95": [
+          -0.011247443762781195,
+          0.052900634617416675
+        ],
+        "p_value": 0.212,
+        "n_boxes": 984,
+        "n_images": 880
+      },
+      "grounded_any_minus_raddino": {
+        "delta": -0.11178861788617883,
+        "ci95": [
+          -0.1487255909558068,
+          -0.0749740205838113
+        ],
+        "p_value": 0.0,
+        "n_boxes": 984,
+        "n_images": 880
+      }
+    },
+    "excluding_cardiomegaly": {
+      "n_boxes": 838,
+      "rates": {
+        "grounded_hit": 0.1957040572792363,
+        "grounded_any_sentence": 0.39498806682577564,
+        "mentioned_with_box": 0.3997613365155131,
+        "raddino_gradcam": 0.4916467780429594,
+        "center_prior": 0.08353221957040573
+      },
+      "grounded_minus_raddino": {
+        "delta": -0.29594272076372313,
+        "ci95": [
+          -0.33374478822210085,
+          -0.25619290996085253
+        ],
+        "p_value": 0.0,
+        "n_boxes": 838,
+        "n_images": 745
+      },
+      "grounded_minus_prior": {
+        "delta": 0.11217183770883056,
+        "ci95": [
+          0.08263196907156561,
+          0.14181861523458666
+        ],
+        "p_value": 0.0,
+        "n_boxes": 838,
+        "n_images": 745
+      },
+      "grounded_any_minus_raddino": {
+        "delta": -0.09665871121718378,
+        "ci95": [
+          -0.13706793802145417,
+          -0.05613565162907271
+        ],
+        "p_value": 0.0,
+        "n_boxes": 838,
+        "n_images": 745
+      }
+    },
+    "Atelectasis": {
+      "n_boxes": 180,
+      "rates": {
+        "grounded_hit": 0.09444444444444444,
+        "grounded_any_sentence": 0.3111111111111111,
+        "mentioned_with_box": 0.24444444444444444,
+        "raddino_gradcam": 0.5111111111111111,
+        "center_prior": 0.06111111111111111
+      },
+      "grounded_minus_raddino": {
+        "delta": -0.41666666666666663,
+        "ci95": [
+          -0.48888888888888893,
+          -0.3388888888888889
+        ],
+        "p_value": 0.0,
+        "n_boxes": 180,
+        "n_images": 180
+      },
+      "grounded_minus_prior": {
+        "delta": 0.03333333333333333,
+        "ci95": [
+          -0.022222222222222227,
+          0.08888888888888888
+        ],
+        "p_value": 0.276,
+        "n_boxes": 180,
+        "n_images": 180
+      },
+      "grounded_any_minus_raddino": {
+        "delta": -0.19999999999999996,
+        "ci95": [
+          -0.2779166666666667,
+          -0.1166666666666667
+        ],
+        "p_value": 0.0,
+        "n_boxes": 180,
+        "n_images": 180
+      }
+    },
+    "Cardiomegaly": {
+      "n_boxes": 146,
+      "rates": {
+        "grounded_hit": 0.4726027397260274,
+        "grounded_any_sentence": 0.7808219178082192,
+        "mentioned_with_box": 0.4726027397260274,
+        "raddino_gradcam": 0.9794520547945206,
+        "center_prior": 0.9726027397260274
+      },
+      "grounded_minus_raddino": {
+        "delta": -0.5068493150684932,
+        "ci95": [
+          -0.589041095890411,
+          -0.43133561643835705
+        ],
+        "p_value": 0.0,
+        "n_boxes": 146,
+        "n_images": 146
+      },
+      "grounded_minus_prior": {
+        "delta": -0.5,
+        "ci95": [
+          -0.5821917808219179,
+          -0.410958904109589
+        ],
+        "p_value": 0.0,
+        "n_boxes": 146,
+        "n_images": 146
+      },
+      "grounded_any_minus_raddino": {
+        "delta": -0.1986301369863014,
+        "ci95": [
+          -0.273972602739726,
+          -0.13013698630136983
+        ],
+        "p_value": 0.0,
+        "n_boxes": 146,
+        "n_images": 146
+      }
+    },
+    "Effusion": {
+      "n_boxes": 153,
+      "rates": {
+        "grounded_hit": 0.2222222222222222,
+        "grounded_any_sentence": 0.40522875816993464,
+        "mentioned_with_box": 0.5032679738562091,
+        "raddino_gradcam": 0.40522875816993464,
+        "center_prior": 0.026143790849673203
+      },
+      "grounded_minus_raddino": {
+        "delta": -0.18300653594771243,
+        "ci95": [
+          -0.27450980392156865,
+          -0.09150326797385622
+        ],
+        "p_value": 0.0,
+        "n_boxes": 153,
+        "n_images": 153
+      },
+      "grounded_minus_prior": {
+        "delta": 0.19607843137254902,
+        "ci95": [
+          0.12418300653594773,
+          0.26143790849673204
+        ],
+        "p_value": 0.0,
+        "n_boxes": 153,
+        "n_images": 153
+      },
+      "grounded_any_minus_raddino": {
+        "delta": 0.0,
+        "ci95": [
+          -0.0980392156862745,
+          0.08496732026143794
+        ],
+        "p_value": 1.0,
+        "n_boxes": 153,
+        "n_images": 153
+      }
+    },
+    "Infiltrate": {
+      "n_boxes": 123,
+      "rates": {
+        "grounded_hit": 0.3008130081300813,
+        "grounded_any_sentence": 0.5772357723577236,
+        "mentioned_with_box": 0.5853658536585366,
+        "raddino_gradcam": 0.6747967479674797,
+        "center_prior": 0.22764227642276422
+      },
+      "grounded_minus_raddino": {
+        "delta": -0.37398373983739835,
+        "ci95": [
+          -0.4715447154471545,
+          -0.2764227642276423
+        ],
+        "p_value": 0.0,
+        "n_boxes": 123,
+        "n_images": 123
+      },
+      "grounded_minus_prior": {
+        "delta": 0.07317073170731711,
+        "ci95": [
+          -0.016260162601625994,
+          0.16260162601626016
+        ],
+        "p_value": 0.132,
+        "n_boxes": 123,
+        "n_images": 123
+      },
+      "grounded_any_minus_raddino": {
+        "delta": -0.09756097560975607,
+        "ci95": [
+          -0.20325203252032525,
+          0.008130081300812945
+        ],
+        "p_value": 0.08,
+        "n_boxes": 123,
+        "n_images": 123
+      }
+    },
+    "Mass": {
+      "n_boxes": 85,
+      "rates": {
+        "grounded_hit": 0.11764705882352941,
+        "grounded_any_sentence": 0.35294117647058826,
+        "mentioned_with_box": 0.27058823529411763,
+        "raddino_gradcam": 0.5411764705882353,
+        "center_prior": 0.10588235294117647
+      },
+      "grounded_minus_raddino": {
+        "delta": -0.4235294117647058,
+        "ci95": [
+          -0.5411764705882353,
+          -0.3058823529411765
+        ],
+        "p_value": 0.0,
+        "n_boxes": 85,
+        "n_images": 85
+      },
+      "grounded_minus_prior": {
+        "delta": 0.011764705882352941,
+        "ci95": [
+          -0.08235294117647057,
+          0.09411764705882354
+        ],
+        "p_value": 0.924,
+        "n_boxes": 85,
+        "n_images": 85
+      },
+      "grounded_any_minus_raddino": {
+        "delta": -0.188235294117647,
+        "ci95": [
+          -0.31764705882352945,
+          -0.05882352941176472
+        ],
+        "p_value": 0.004,
+        "n_boxes": 85,
+        "n_images": 85
+      }
+    },
+    "Nodule": {
+      "n_boxes": 79,
+      "rates": {
+        "grounded_hit": 0.06329113924050633,
+        "grounded_any_sentence": 0.12658227848101267,
+        "mentioned_with_box": 0.189873417721519,
+        "raddino_gradcam": 0.3037974683544304,
+        "center_prior": 0.0
+      },
+      "grounded_minus_raddino": {
+        "delta": -0.24050632911392406,
+        "ci95": [
+          -0.35443037974683544,
+          -0.13924050632911392
+        ],
+        "p_value": 0.0,
+        "n_boxes": 79,
+        "n_images": 79
+      },
+      "grounded_minus_prior": {
+        "delta": 0.06329113924050633,
+        "ci95": [
+          0.012658227848101266,
+          0.12658227848101267
+        ],
+        "p_value": 0.015,
+        "n_boxes": 79,
+        "n_images": 79
+      },
+      "grounded_any_minus_raddino": {
+        "delta": -0.17721518987341772,
+        "ci95": [
+          -0.2911392405063291,
+          -0.06329113924050633
+        ],
+        "p_value": 0.003,
+        "n_boxes": 79,
+        "n_images": 79
+      }
+    },
+    "Pneumonia": {
+      "n_boxes": 120,
+      "rates": {
+        "grounded_hit": 0.35,
+        "grounded_any_sentence": 0.575,
+        "mentioned_with_box": 0.5583333333333333,
+        "raddino_gradcam": 0.675,
+        "center_prior": 0.14166666666666666
+      },
+      "grounded_minus_raddino": {
+        "delta": -0.32500000000000007,
+        "ci95": [
+          -0.43333333333333335,
+          -0.21666666666666662
+        ],
+        "p_value": 0.0,
+        "n_boxes": 120,
+        "n_images": 120
+      },
+      "grounded_minus_prior": {
+        "delta": 0.20833333333333331,
+        "ci95": [
+          0.1166666666666667,
+          0.2916666666666667
+        ],
+        "p_value": 0.0,
+        "n_boxes": 120,
+        "n_images": 120
+      },
+      "grounded_any_minus_raddino": {
+        "delta": -0.10000000000000009,
+        "ci95": [
+          -0.20833333333333326,
+          0.008333333333333304
+        ],
+        "p_value": 0.067,
+        "n_boxes": 120,
+        "n_images": 120
+      }
+    },
+    "Pneumothorax": {
+      "n_boxes": 98,
+      "rates": {
+        "grounded_hit": 0.19387755102040816,
+        "grounded_any_sentence": 0.336734693877551,
+        "mentioned_with_box": 0.37755102040816324,
+        "raddino_gradcam": 0.24489795918367346,
+        "center_prior": 0.01020408163265306
+      },
+      "grounded_minus_raddino": {
+        "delta": -0.05102040816326531,
+        "ci95": [
+          -0.15306122448979592,
+          0.04081632653061226
+        ],
+        "p_value": 0.344,
+        "n_boxes": 98,
+        "n_images": 98
+      },
+      "grounded_minus_prior": {
+        "delta": 0.18367346938775508,
+        "ci95": [
+          0.11224489795918367,
+          0.26530612244897955
+        ],
+        "p_value": 0.0,
+        "n_boxes": 98,
+        "n_images": 98
+      },
+      "grounded_any_minus_raddino": {
+        "delta": 0.09183673469387754,
+        "ci95": [
+          -0.010204081632653073,
+          0.19387755102040816
+        ],
+        "p_value": 0.097,
+        "n_boxes": 98,
+        "n_images": 98
+      }
+    }
+  },
+  "n_missing_reports": 0,
+  "parse_status_counts": {
+    "ok": 871,
+    "trimmed": 9,
+    "failed": 0
+  }
+}

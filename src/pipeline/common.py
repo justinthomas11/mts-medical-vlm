@@ -50,22 +50,43 @@ def set_seed(seed: int) -> None:
 
 
 def load_benchmark(dcfg: Dict) -> pd.DataFrame:
-    """Benchmark rows (train/val/test) in a fixed order: split, then uid."""
+    """Benchmark rows (train/val/test) in a fixed order: split, then uid.
+
+    External test (DR-048): if MTS_EXTERNAL_COHORT names a cohort CSV (src/data/chexpert_plus.py), the rows are
+    the IU TRAIN split (retrieval index and baselines) plus the external studies as the only "test" split, so the
+    generation and scoring scripts run unchanged. IU val/test are dropped so nothing can mix with them."""
+    import os
+
     df = pd.read_csv(path(dcfg["paths"]["processed_master_csv"]))
     df = df[df["split"].isin(BENCHMARK_SPLITS)].copy()
+    ext = os.environ.get("MTS_EXTERNAL_COHORT")
+    if ext:
+        cohort = pd.read_csv(ext).assign(split="test")
+        assert not set(cohort["uid"]) & set(df["uid"]), "external uids collide with IU uids"
+        df = pd.concat([df[df["split"] == "train"], cohort], ignore_index=True)
     df["split"] = pd.Categorical(df["split"], BENCHMARK_SPLITS, ordered=True)
     return df.sort_values(["split", "uid"]).reset_index(drop=True).astype({"split": str})
 
 
 def load_image(dcfg: Dict, filename: str) -> Image.Image:
-    return Image.open(path(dcfg["paths"]["raw_images_dir"]) / filename)
+    p = Path(filename)
+    return Image.open(p if p.is_absolute() else path(dcfg["paths"]["raw_images_dir"]) / filename)
 
 
 def load_reference_labels(ecfg: Dict) -> pd.DataFrame:
+    """IU reference labels; plus the external cohort's (MTS_EXTERNAL_LABELS, DR-048) when set."""
+    import os
+
     p = path(ecfg["paths"]["reference_labels_csv"])
     if not p.exists():
         raise FileNotFoundError(f"{p} missing — run python src/evaluation/label_references.py first")
-    return pd.read_csv(p)
+    ref = pd.read_csv(p)
+    ext = os.environ.get("MTS_EXTERNAL_LABELS")
+    if ext:
+        extra = pd.read_csv(ext)
+        assert not set(extra["uid"]) & set(ref["uid"]), "external uids collide with IU uids"
+        ref = pd.concat([ref, extra], ignore_index=True)
+    return ref
 
 
 def labels_for(ref: pd.DataFrame, uids) -> np.ndarray:

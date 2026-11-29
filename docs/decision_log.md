@@ -543,6 +543,7 @@ Institution: Christ University, Bangalore (M.Tech Data Science Dissertation)
 ## Decision Record 046: External Report-Generation Test Set (ReXGradient-160K) - Pending Access
 - Date: 2026-11-29
 - Status: Proposed. ReXGradient-160K (rajpurkarlab, Hugging Face, gated, licence "other") is multi-site US data released in 2025, after MAIRA-2, so it cannot be in MAIRA-2's training data. Its images come only as a 155 GB split archive (deid_png.part00-09), so a test subset must be streamed and filtered on Kaggle. Before any download: the user accepts the dataset terms, the licence is read for permitted use, and the subset (test split, frontal views, a fixed random sample of 500 studies, seed 42) is fixed here. Systems: MAIRA-2 and LLaVA-Med S0 (zero-shot) and S1 with the IU train index (cross-site retrieval), scored by the unchanged pipeline.
+- Blocker found 2026-11-29 (licence read, nothing downloaded): the ReXGradient-160K Non-Commercial Data Access and Use Agreement v.1 permits downloading only the portion necessary and prohibits downloading the entire repository, but the images exist only as one tar split into ten 15.5 GB parts, so selecting test images means streaming the whole archive. On hold until the dataset owners confirm a compliant way to obtain only the test split, or another external set (CheXpert Plus; MIMIC-CXR is in MAIRA-2's training data) is chosen.
 
 ## Decision Record 047: Blinded Radiologist Reader Study
 - Date: 2026-11-29

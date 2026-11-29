@@ -1,0 +1,31 @@
+{
+  "image_encoder": "raddino pooled embedding (raddino_pooled.npy)",
+  "index_split": "train",
+  "n_indexed": 2566,
+  "k": 3,
+  "selected_alpha": 0.25,
+  "selection_split": "val",
+  "objective": "mean example-based F1, CheXbert(query reference) vs CheXbert(retrieved train report)",
+  "grid": [
+    {
+      "alpha": 0.0,
+      "val_mean_example_f1": 0.2777062190996617
+    },
+    {
+      "alpha": 0.25,
+      "val_mean_example_f1": 0.3156185850174921
+    },
+    {
+      "alpha": 0.5,
+      "val_mean_example_f1": 0.31040708936883804
+    },
+    {
+      "alpha": 0.75,
+      "val_mean_example_f1": 0.3031449677624541
+    },
+    {
+      "alpha": 1.0,
+      "val_mean_example_f1": 0.30859282389337034
+    }
+  ]
+}

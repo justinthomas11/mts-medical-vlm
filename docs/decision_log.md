@@ -526,6 +526,7 @@ Institution: Christ University, Bangalore (M.Tech Data Science Dissertation)
 - Date: 2026-11-29
 - Status: Accepted as a revision (DR-040 adopted RAD-DINO retrieval on val; this is the regeneration DR-040 allowed)
 - Decision: `notebooks/kaggle_s1_raddino.ipynb` reruns LLaVA-Med S1 on the 734 test patients with the retrieved reports of results/rag_raddino/retrieval_test.csv (alpha 0.25), with the same prompt, RAG layout, FP16 and greedy decoding as S1, plus 5 samples (T 0.7, top-p 0.9) for the S3 layer. Outputs go to results_s1raddino/; the reported S1 files are not touched. No val generation: flag v2 (retrieved-report disagreement) needs no fitting, and nothing is tuned on these outputs. Compared with the original S1 by paired bootstrap (B = 2,000, seed 42).
+- Result (Kaggle T4 FP16, 734/734 test patients, splits verified): CheXbert micro-F1 0.344 vs 0.309 (+0.035 [+0.002, +0.067], p = 0.039), macro-F1 0.135 vs 0.089 (+0.046 [+0.010, +0.082], p = 0.012), hallucination 0.797 vs 0.848 (-0.052 [-0.121, +0.018], n.s.), RadGraph 0.292 vs 0.291 (n.s.), ECE with sample agreement 0.066 vs 0.068. Against the constant report: micro-F1 -0.019 (n.s., was -0.054 for the original S1), macro-F1 +0.096. Flag v2 applied unchanged (spec and threshold from val, `--apply-spec`): AURC 0.555 vs 0.629, flag rate 15.9%. The reported S1/S3 rows stay the original ones; this is a revision row.
 
 ## Decision Record 044: MAIRA-2 Grounded Reports as Report-Level Explanations (NIH Boxes)
 - Date: 2026-11-29

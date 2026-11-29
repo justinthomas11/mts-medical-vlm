@@ -1,0 +1,12 @@
+{
+  "n": 734,
+  "flag_rate": 0.15940054495912806,
+  "example_f1_unflagged": 0.3889789303079417,
+  "example_f1_flagged": 0.19574684574684575,
+  "micro_f1_all": 0.344294003868472,
+  "micro_f1_unflagged": 0.389031705227078,
+  "aurc": 0.555331755660325,
+  "full_coverage_risk": 0.6418223692746854,
+  "selected": "single:retr_disagree",
+  "spec_from": "results/s3/review_flagger_v2.json"
+}

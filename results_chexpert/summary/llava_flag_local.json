@@ -1,0 +1,34 @@
+{
+  "decision": "DR-049 (exploratory, post hoc)",
+  "selected_on": "cohort A (62 studies)",
+  "applied_to": "cohort B",
+  "cv_aurc_A": {
+    "v1_entropy+disagreement_percentiles": 0.8585425453414104,
+    "single:entropy": 0.7741902074291827,
+    "single:disagreement": 0.7495040838810764,
+    "single:copy": 0.8461617009972249,
+    "single:n_tokens": 0.7735445449263599,
+    "single:n_positive": 0.6838330987255464,
+    "single:pred_normal": 0.7397999029483716,
+    "single:retr_score": 0.7542041118118994,
+    "single:retr_disagree": 0.7532625392883108,
+    "single:retr_mismatch": 0.7220579886431155,
+    "ridge_all_l2=1": 0.6969597804384543,
+    "ridge_all_l2=10": 0.6967353884447649,
+    "ridge_all_l2=100": 0.7134354308204851
+  },
+  "selected": "single:n_positive",
+  "A_full_coverage_risk": 0.8113031233998976,
+  "threshold": -0.0,
+  "B_local_flag": {
+    "n": 500,
+    "flag_rate": 0.0,
+    "example_f1_unflagged": 0.15028513708513705,
+    "example_f1_flagged": NaN,
+    "micro_f1_all": 0.1707516339869281,
+    "micro_f1_unflagged": 0.1707516339869281,
+    "aurc": 0.7133973091272132,
+    "full_coverage_risk": 0.8497148629148629
+  },
+  "B_iu_spec_aurc": 0.8998775409577185
+}

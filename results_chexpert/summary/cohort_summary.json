@@ -1,0 +1,14 @@
+{
+  "A": {
+    "n_studies": 62,
+    "source_split": "valid",
+    "with_indication": 43,
+    "with_impression": 62
+  },
+  "B": {
+    "n_studies": 500,
+    "source_split": "train",
+    "with_indication": 381,
+    "with_impression": 499
+  }
+}

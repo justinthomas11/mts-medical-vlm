@@ -1,0 +1,37 @@
+{
+  "note": "DR-048 per cohort; ECE label-level, S1 with and without 5-sample agreement; flag v2 with IU-val spec",
+  "A": {
+    "ece_s0": 0.2891705069124424,
+    "ece_s1": 0.283410138248848,
+    "ece_s1_with_agreement": 0.2276497695852535,
+    "review_flag_v2": {
+      "n": 62,
+      "flag_rate": 0.3225806451612903,
+      "example_f1_unflagged": 0.15515873015873016,
+      "example_f1_flagged": 0.25912698412698415,
+      "micro_f1_all": 0.18,
+      "micro_f1_unflagged": 0.1256544502617801,
+      "aurc": 0.8380515278082673,
+      "full_coverage_risk": 0.8113031233998976,
+      "selected": "single:retr_disagree",
+      "spec_from": "results/s3/review_flagger_v2.json"
+    }
+  },
+  "B": {
+    "ece_s0": 0.2995714285714286,
+    "ece_s1": 0.29000000000000004,
+    "ece_s1_with_agreement": 0.24465714285714288,
+    "review_flag_v2": {
+      "n": 500,
+      "flag_rate": 0.384,
+      "example_f1_unflagged": 0.10451968666254383,
+      "example_f1_flagged": 0.2237005471380471,
+      "micro_f1_all": 0.1707516339869281,
+      "micro_f1_unflagged": 0.1028169014084507,
+      "aurc": 0.8998775409577185,
+      "full_coverage_risk": 0.8497148629148629,
+      "selected": "single:retr_disagree",
+      "spec_from": "results/s3/review_flagger_v2.json"
+    }
+  }
+}

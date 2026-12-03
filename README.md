@@ -137,6 +137,26 @@ reaches micro-F1 0.331 and macro-F1 0.180 (+0.050 / +0.059 vs CLIP retrieval), a
 **Fine-tuning** (DR-030–032, DR-036, `results_v2/`, `results_v3/`): two LoRA recipes lowered validation loss but
 collapsed toward template reports; the zero-shot model was kept both times.
 
+**Full pipelines** (DR-041, `results/ablation/full_pipelines_test.md`): with each model's Grad-CAM head on its own
+encoder, MTS 0.470 for MAIRA-2 S3' vs 0.301 for LLaVA-Med S3' (0.458 if a centre prior replaced the RAD-DINO heatmap).
+
+**Certified review flag** (DR-042, `results/s3/review_guarantee.json`): every test selective risk lies below its
+Hoeffding certificate, for both models and all 10 coverages; MAIRA-2 at 80% coverage: certified 0.568, test 0.481.
+
+**LLaVA-Med S1 with RAD-DINO retrieval** (DR-043, `results_s1raddino/`): micro-F1 0.344 vs 0.309 (p = 0.039),
+macro-F1 0.135 vs 0.089 (p = 0.012); flag AURC 0.555.
+
+**Grounded MAIRA-2 on NIH** (DR-044, `results/external/maira2_grounded_stats.json`): its own boxes hit 0.237 of
+radiologist boxes vs 0.564 for RAD-DINO Grad-CAM; the finding is named for only 41% of boxes.
+
+**External report test, Stanford CheXpert Plus** (DR-048, `results_chexpert/summary/`, aggregates only under the
+Stanford research-use agreement; 562 studies pooled): LLaVA-Med S0 micro-F1 0.338 (IU: 0.154), the constant IU
+normal report 0.015; S1 retrieving from the IU index drops to 0.172 (−0.166 [−0.193, −0.137]); sample agreement
+still lowers ECE (0.283 → 0.228, 0.290 → 0.245), but the IU-tuned review flag inverts. MAIRA-2 arm pending.
+
+**Dashboard**: `python src/app/build_dashboard.py` writes `reports/dashboard.html`, a self-contained page with all
+of the above, built only from the result files. Open it in any browser.
+
 ---
 
 ## Dataset and Preprocessing

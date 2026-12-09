@@ -90,7 +90,9 @@ def load_green(model: str, output_dir: str, split_model: bool):
     def load(*a, **k):
         torch.cuda.device_count = real_count  # accelerate must see every GPU to place layers
         try:
-            return orig_load(*a, **{**k, "device_map": "auto"})
+            # equal weight share per GPU (~13 GiB FP16 in total) so every GPU keeps room for the batch-8 KV cache
+            share = {i: f"{int(13.6 * 1024 / real_count()) + 200}MiB" for i in range(real_count())}
+            return orig_load(*a, **{**k, "device_map": "auto", "max_memory": share})
         finally:
             torch.cuda.device_count = lambda: 1
 
@@ -155,12 +157,24 @@ def main():
     print(f"shard {args.shard}/{args.n_shards}: {len(pairs)} pairs, {len(done)} done, {len(todo)} to score", flush=True)
     if not todo:
         return
+    import torch
+
     scorer = load_green(args.model, str(out_dir / f"tmp_shard{args.shard}"), args.split_model)
     for i in range(0, len(todo), args.chunk):
         batch = todo[i:i + args.chunk]
         refs_b = [p[2] for p in batch]
         hyps_b = [p[3] if p[3].strip() else "No findings reported." for p in batch]
-        _, _, scores, _, rdf = scorer(refs_b, hyps_b)
+        try:
+            _, _, scores, _, rdf = scorer(refs_b, hyps_b)
+        except torch.OutOfMemoryError:
+            # rare very long generations: redo this chunk one pair at a time and log which pairs needed it
+            torch.cuda.empty_cache()
+            scorer.batch_size = 1
+            _, _, scores, _, rdf = scorer(refs_b, hyps_b)
+            scorer.batch_size = 8
+            with open(out_dir / f"green_{args.split}_batch1_fallback.csv", "a") as fh:
+                fh.writelines(f"{p[0]},{p[1]}\n" for p in batch)
+            print(f"  shard {args.shard}: OOM at batch 8, chunk redone at batch 1", flush=True)
         rows = pd.DataFrame({"system": [p[0] for p in batch], "uid": [p[1] for p in batch],
                              "green_score": scores, "empty_candidate": [not p[3].strip() for p in batch],
                              "green_analysis": rdf["green_analysis"].tolist()})

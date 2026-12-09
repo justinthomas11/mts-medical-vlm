@@ -22,7 +22,6 @@ from collections import OrderedDict
 
 import numpy as np
 import pandas as pd
-import torch
 
 CHEXBERT_LABELS: List[str] = [
     "Enlarged Cardiomediastinum", "Cardiomegaly", "Lung Opacity", "Lung Lesion", "Edema",
@@ -49,6 +48,7 @@ class CheXbertLabeler:
     """Batched CheXbert inference over report strings."""
 
     def __init__(self, device: str = None, batch_size: int = 32):
+        import torch
         from f1chexbert.f1chexbert import bert_labeler
         from huggingface_hub import hf_hub_download
         from transformers import BertTokenizer
@@ -87,9 +87,14 @@ class CheXbertLabeler:
             ids = ids[: MAX_TOKENS - 1] + [self.tokenizer.sep_token_id]
         return ids
 
-    @torch.no_grad()
     def label_raw(self, reports: Sequence[str]) -> np.ndarray:
         """Returns raw CheXbert classes, shape (N, 14), dtype int8."""
+        import torch  # lazy: label vectors and metrics must load where torch cannot (Windows app control)
+
+        with torch.no_grad():
+            return self._label_raw(torch, reports)
+
+    def _label_raw(self, torch, reports: Sequence[str]) -> np.ndarray:
         encoded = [self._encode(r) for r in reports]
         out = np.zeros((len(encoded), len(CHEXBERT_LABELS)), dtype=np.int8)
         for start in range(0, len(encoded), self.batch_size):

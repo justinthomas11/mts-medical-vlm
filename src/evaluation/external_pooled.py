@@ -4,7 +4,7 @@ Pooled CheXpert Plus analysis (DR-048, amendment 2): cohorts A + B concatenated 
 (B = 2,000, seed 42) of a target system minus each other one. Reads the git-ignored per-study files and writes
 aggregates only, to results_chexpert/summary/ (the only CheXpert outputs that may be committed).
 
-Usage: python src/evaluation/external_pooled.py --prefix llava --target S0
+Usage: python src/evaluation/external_pooled.py [--target MAIRA-2 | --target S0]
 """
 
 import sys
@@ -25,8 +25,8 @@ from src.evaluation.bootstrap_ci import _labels_frame, compare_text_stages, micr
 from src.evaluation.clinical_metrics import hallucination_rate
 from src.evaluation.compare_baselines import macro_f1
 
-SYSTEMS = {"S0": ("s0", ""), "S1": ("s1", ""), "copy_top1": ("baselines", "_retrieval_top1"),
-           "constant": ("baselines", "_template")}
+SYSTEMS = {"MAIRA-2": ("maira2", "s0", ""), "S0": ("llava", "s0", ""), "S1": ("llava", "s1", ""),
+           "copy_top1": ("llava", "baselines", "_retrieval_top1"), "constant": ("llava", "baselines", "_template")}
 
 
 def levels(y: np.ndarray, pred: np.ndarray, rg: np.ndarray) -> Dict:
@@ -48,13 +48,13 @@ def analyse(y: np.ndarray, pred: Dict[str, np.ndarray], rg: Dict[str, np.ndarray
     return out
 
 
-def load(root: Path, prefix: str, cohorts: str, systems: Dict):
+def load(root: Path, cohorts: str, systems: Dict):
     ref, pred, rg = [], {s: [] for s in systems}, {s: [] for s in systems}
     for c in cohorts:
         lab = pd.read_csv(root / "llava_labels" / f"labels_{c}.csv")
         uids = sorted(lab["uid"])
         ref.append(_labels_frame(lab, uids))
-        for s, (sub, suf) in systems.items():
+        for s, (prefix, sub, suf) in systems.items():
             folder = root / f"{prefix}_{c}" / sub
             pred[s].append(_labels_frame(pd.read_csv(folder / f"chexbert_generated_test{suf}.csv"), uids))
             rep = pd.read_csv(folder / f"per_report_test{suf}.csv").set_index("uid")
@@ -67,19 +67,19 @@ def load(root: Path, prefix: str, cohorts: str, systems: Dict):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default="results_chexpert")
-    ap.add_argument("--prefix", default="llava")
-    ap.add_argument("--target", default="S0")
+    ap.add_argument("--target", default="MAIRA-2", help="MAIRA-2 (DR-048 primary) or S0 (LLaVA-Med arm only)")
     ap.add_argument("--n-boot", type=int, default=2000)
     args = ap.parse_args()
     root = PROJECT_ROOT / args.root
+    systems = SYSTEMS if args.target == "MAIRA-2" else {k: v for k, v in SYSTEMS.items() if k != "MAIRA-2"}
 
     out = {"dataset": "CheXpert Plus (DR-048)", "primary": "pooled A+B", "n_boot": args.n_boot, "seed": 42,
            "convention": f"delta = {args.target} minus system"}
     for name, cohorts in (("pooled", "AB"), ("A", "A"), ("B", "B")):
-        out[name] = analyse(*load(root, args.prefix, cohorts, SYSTEMS), args.target, args.n_boot)
+        out[name] = analyse(*load(root, cohorts, systems), args.target, args.n_boot)
     dst = root / "summary"
     dst.mkdir(exist_ok=True)
-    path = dst / f"{args.prefix}_pooled_metrics.json"
+    path = dst / ("maira2_pooled_metrics.json" if args.target == "MAIRA-2" else "llava_pooled_metrics.json")
     path.write_text(json.dumps(out, indent=2))
     for s, l in out["pooled"]["levels"].items():
         print(s, {k: None if v is None else round(v, 3) for k, v in l.items()})

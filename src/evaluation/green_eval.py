@@ -76,6 +76,31 @@ def summarize(df: pd.DataFrame, target: str) -> Dict:
     return out
 
 
+def load_green(model: str, output_dir: str, split_model: bool):
+    """GREEN with its defaults. split_model: same weights/dtype/batch, but layers spread over all GPUs
+    (device_map="auto") and GREEN's multi-GPU torch.distributed branch hidden by reporting one device."""
+    import torch
+    import green_score.green as gg
+
+    if not split_model:
+        return gg.GREEN(model, output_dir=output_dir)
+    real_count = torch.cuda.device_count
+    orig_load = gg.AutoModelForCausalLM.from_pretrained
+
+    def load(*a, **k):
+        torch.cuda.device_count = real_count  # accelerate must see every GPU to place layers
+        try:
+            return orig_load(*a, **{**k, "device_map": "auto"})
+        finally:
+            torch.cuda.device_count = lambda: 1
+
+    gg.AutoModelForCausalLM = type("AutoSplit", (), {"from_pretrained": staticmethod(load)})
+    torch.cuda.device_count = lambda: 1  # stays patched: GREEN re-checks it in infer()
+    scorer = gg.GREEN(model, output_dir=output_dir)
+    print("GREEN layers on devices:", sorted({str(p.device) for p in scorer.model.parameters()}), flush=True)
+    return scorer
+
+
 def main():
     from src.evaluation.findings_only_eval import findings_references
     from src.evaluation.evaluate_stage import load_generations
@@ -91,6 +116,8 @@ def main():
     ap.add_argument("--model", default=GREEN_MODEL)
     ap.add_argument("--summarize", action="store_true")
     ap.add_argument("--target", default="MAIRA-2")
+    ap.add_argument("--split-model", action="store_true",
+                    help="one model copy split over all visible GPUs (fp16 7B + batch 8 does not fit one 15 GB T4)")
     args = ap.parse_args()
     dcfg, ecfg = load_configs()
     out_dir = path(ecfg["paths"]["results_dir"]) / "green"
@@ -128,9 +155,7 @@ def main():
     print(f"shard {args.shard}/{args.n_shards}: {len(pairs)} pairs, {len(done)} done, {len(todo)} to score", flush=True)
     if not todo:
         return
-    from green_score import GREEN
-
-    scorer = GREEN(args.model, output_dir=str(out_dir / f"tmp_shard{args.shard}"))
+    scorer = load_green(args.model, str(out_dir / f"tmp_shard{args.shard}"), args.split_model)
     for i in range(0, len(todo), args.chunk):
         batch = todo[i:i + args.chunk]
         refs_b = [p[2] for p in batch]

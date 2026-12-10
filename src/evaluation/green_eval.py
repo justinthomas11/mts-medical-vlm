@@ -118,6 +118,8 @@ def main():
     ap.add_argument("--model", default=GREEN_MODEL)
     ap.add_argument("--summarize", action="store_true")
     ap.add_argument("--target", default="MAIRA-2")
+    ap.add_argument("--max-chunks", type=int, default=None,
+                    help="stop after N chunks; the notebook restarts the process (GPU memory grows across chunks)")
     ap.add_argument("--split-model", action="store_true",
                     help="one model copy split over all visible GPUs (fp16 7B + batch 8 does not fit one 15 GB T4)")
     args = ap.parse_args()
@@ -160,14 +162,22 @@ def main():
     import torch
 
     scorer = load_green(args.model, str(out_dir / f"tmp_shard{args.shard}"), args.split_model)
-    for i in range(0, len(todo), args.chunk):
+    import gc
+
+    starts = list(range(0, len(todo), args.chunk))[: args.max_chunks]
+    for i in starts:
         batch = todo[i:i + args.chunk]
         refs_b = [p[2] for p in batch]
         hyps_b = [p[3] if p[3].strip() else "No findings reported." for p in batch]
+        oom = False
         try:
             _, _, scores, _, rdf = scorer(refs_b, hyps_b)
         except torch.OutOfMemoryError:
+            oom = True
+        if oom:
+            # retry outside the except block, so the failed batch's tensors (held by the traceback) are freed;
             # rare very long generations: redo this chunk one pair at a time and log which pairs needed it
+            gc.collect()
             torch.cuda.empty_cache()
             scorer.batch_size = 1
             _, _, scores, _, rdf = scorer(refs_b, hyps_b)
@@ -183,6 +193,9 @@ def main():
                 rows[dst_col] = rdf[src_col].tolist()
         rows.to_csv(out, mode="a", header=not out.exists(), index=False)
         print(f"  shard {args.shard}: {min(i + args.chunk, len(todo))}/{len(todo)}", flush=True)
+        del rdf, scores
+        gc.collect()
+        torch.cuda.empty_cache()
 
 
 if __name__ == "__main__":

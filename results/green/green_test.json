@@ -1,0 +1,110 @@
+{
+  "split": "test",
+  "model": "StanfordAIMI/GREEN-radllama2-7b",
+  "reference": "clean_findings only (DR-037)",
+  "n_patients": 633,
+  "systems": {
+    "LLaVA-Med S1": {
+      "green_mean": 0.49966666210742033,
+      "err_false_finding": 0.6714060031595577,
+      "err_missing_finding": 2.0252764612954186,
+      "err_location": 0.03317535545023697,
+      "err_severity": 0.04739336492890995,
+      "err_false_comparison": 0.07424960505529225,
+      "err_missing_comparison": 0.026856240126382307,
+      "matched_findings": 2.2906793048973144
+    },
+    "LLaVA-Med S1 (RAD-DINO RAG)": {
+      "green_mean": 0.5340662321704975,
+      "err_false_finding": 0.6571879936808847,
+      "err_missing_finding": 1.8546603475513428,
+      "err_location": 0.02527646129541864,
+      "err_severity": 0.06477093206951026,
+      "err_false_comparison": 0.08372827804107424,
+      "err_missing_comparison": 0.036334913112164295,
+      "matched_findings": 2.4549763033175354
+    },
+    "MAIRA-2": {
+      "green_mean": 0.4893121009234753,
+      "err_false_finding": 0.5892575039494471,
+      "err_missing_finding": 2.004739336492891,
+      "err_location": 0.07424960505529225,
+      "err_severity": 0.09320695102685624,
+      "err_false_comparison": 0.07898894154818326,
+      "err_missing_comparison": 0.03949447077409163,
+      "matched_findings": 2.251184834123223
+    },
+    "constant report": {
+      "green_mean": 0.3866433461220191,
+      "err_false_finding": 0.4786729857819905,
+      "err_missing_finding": 2.962085308056872,
+      "err_location": 0.00315955766192733,
+      "err_severity": 0.03317535545023697,
+      "err_false_comparison": 0.04897314375987362,
+      "err_missing_comparison": 0.04265402843601896,
+      "matched_findings": 1.8988941548183254
+    },
+    "copy top-1 (CLIP)": {
+      "green_mean": 0.42722958102105024,
+      "err_false_finding": 0.7756714060031595,
+      "err_missing_finding": 2.154818325434439,
+      "err_location": 0.03949447077409163,
+      "err_severity": 0.06951026856240126,
+      "err_false_comparison": 0.07109004739336493,
+      "err_missing_comparison": 0.0315955766192733,
+      "matched_findings": 2.056872037914692
+    },
+    "copy top-1 (RAD-DINO)": {
+      "green_mean": 0.46774122402084484,
+      "err_false_finding": 0.7772511848341233,
+      "err_missing_finding": 1.9936808846761453,
+      "err_location": 0.04897314375987362,
+      "err_severity": 0.0679304897314376,
+      "err_false_comparison": 0.07424960505529225,
+      "err_missing_comparison": 0.036334913112164295,
+      "matched_findings": 2.2227488151658767
+    }
+  },
+  "MAIRA-2_minus": {
+    "LLaVA-Med S1": {
+      "delta": -0.01035456118394501,
+      "ci95": [
+        -0.03659787903863728,
+        0.014872413767555907
+      ],
+      "p_value": 0.428
+    },
+    "LLaVA-Med S1 (RAD-DINO RAG)": {
+      "delta": -0.04475413124702221,
+      "ci95": [
+        -0.07150326470527894,
+        -0.018523129056304457
+      ],
+      "p_value": 0.002
+    },
+    "constant report": {
+      "delta": 0.10266875480145621,
+      "ci95": [
+        0.07766274372020822,
+        0.12740450801173547
+      ],
+      "p_value": 0.0
+    },
+    "copy top-1 (CLIP)": {
+      "delta": 0.06208251990242508,
+      "ci95": [
+        0.033858243630163085,
+        0.08808694311656395
+      ],
+      "p_value": 0.0
+    },
+    "copy top-1 (RAD-DINO)": {
+      "delta": 0.021570876902630487,
+      "ci95": [
+        -0.0063674604314414756,
+        0.04876016142011408
+      ],
+      "p_value": 0.116
+    }
+  }
+}

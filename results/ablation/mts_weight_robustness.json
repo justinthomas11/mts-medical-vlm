@@ -1,0 +1,65 @@
+{
+  "spec": "DR-052",
+  "n_draws": 10000,
+  "seed": 42,
+  "primary": {
+    "LLaVA-Med S0": {
+      "share_first": 0.0,
+      "mean_rank": 7.0
+    },
+    "LLaVA-Med S1 (+RAG)": {
+      "share_first": 0.0,
+      "mean_rank": 6.0
+    },
+    "LLaVA-Med S2' (+CLIP Grad-CAM)": {
+      "share_first": 0.0,
+      "mean_rank": 4.8825
+    },
+    "LLaVA-Med S3' (+Unc., flag v2)": {
+      "share_first": 0.0,
+      "mean_rank": 3.8747
+    },
+    "MAIRA-2 S0": {
+      "share_first": 0.0,
+      "mean_rank": 3.2428
+    },
+    "MAIRA-2 S2' (+RAD-DINO Grad-CAM)": {
+      "share_first": 0.0,
+      "mean_rank": 2.0
+    },
+    "MAIRA-2 S3' (+Unc., flag v2)": {
+      "share_first": 1.0,
+      "mean_rank": 1.0
+    }
+  },
+  "centre_prior_E": {
+    "LLaVA-Med S0": {
+      "share_first": 0.0,
+      "mean_rank": 7.0
+    },
+    "LLaVA-Med S1 (+RAG)": {
+      "share_first": 0.0,
+      "mean_rank": 6.0
+    },
+    "LLaVA-Med S2' (+CLIP Grad-CAM)": {
+      "share_first": 0.0,
+      "mean_rank": 4.4841
+    },
+    "LLaVA-Med S3' (+Unc., flag v2)": {
+      "share_first": 0.0,
+      "mean_rank": 3.4662
+    },
+    "MAIRA-2 S0": {
+      "share_first": 0.0,
+      "mean_rank": 4.0497
+    },
+    "MAIRA-2 S2' (+RAD-DINO Grad-CAM)": {
+      "share_first": 0.0,
+      "mean_rank": 2.0
+    },
+    "MAIRA-2 S3' (+Unc., flag v2)": {
+      "share_first": 1.0,
+      "mean_rank": 1.0
+    }
+  }
+}

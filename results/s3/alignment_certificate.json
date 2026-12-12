@@ -1,0 +1,92 @@
+{
+  "spec": "DR-051",
+  "aligned": "example F1 >= 0.5",
+  "models": {
+    "LLaVA-Med": {
+      "n_cal": 366,
+      "n_test": 734,
+      "test_misaligned_rate": 0.6553133514986376,
+      "alphas": {
+        "0.2": {
+          "conformal_alignment": {
+            "selected": 0.0,
+            "n_selected": 0,
+            "false_discovery_proportion": 0.0
+          },
+          "hoeffding": {
+            "selected": 0.0,
+            "n_selected": 0,
+            "false_discovery_proportion": 0.0
+          }
+        },
+        "0.3": {
+          "conformal_alignment": {
+            "selected": 0.0,
+            "n_selected": 0,
+            "false_discovery_proportion": 0.0
+          },
+          "hoeffding": {
+            "selected": 0.0,
+            "n_selected": 0,
+            "false_discovery_proportion": 0.0
+          }
+        },
+        "0.4": {
+          "conformal_alignment": {
+            "selected": 0.14713896457765668,
+            "n_selected": 108,
+            "false_discovery_proportion": 0.5740740740740741
+          },
+          "hoeffding": {
+            "selected": 0.0,
+            "n_selected": 0,
+            "false_discovery_proportion": 0.0
+          }
+        }
+      }
+    },
+    "MAIRA-2": {
+      "n_cal": 366,
+      "n_test": 734,
+      "test_misaligned_rate": 0.4904632152588556,
+      "alphas": {
+        "0.2": {
+          "conformal_alignment": {
+            "selected": 0.043596730245231606,
+            "n_selected": 32,
+            "false_discovery_proportion": 0.125
+          },
+          "hoeffding": {
+            "selected": 0.0,
+            "n_selected": 0,
+            "false_discovery_proportion": 0.0
+          }
+        },
+        "0.3": {
+          "conformal_alignment": {
+            "selected": 0.47002724795640327,
+            "n_selected": 345,
+            "false_discovery_proportion": 0.3681159420289855
+          },
+          "hoeffding": {
+            "selected": 0.0,
+            "n_selected": 0,
+            "false_discovery_proportion": 0.0
+          }
+        },
+        "0.4": {
+          "conformal_alignment": {
+            "selected": 0.7493188010899182,
+            "n_selected": 550,
+            "false_discovery_proportion": 0.43636363636363634
+          },
+          "hoeffding": {
+            "selected": 0.0,
+            "n_selected": 0,
+            "false_discovery_proportion": 0.0
+          }
+        }
+      }
+    }
+  }
+}

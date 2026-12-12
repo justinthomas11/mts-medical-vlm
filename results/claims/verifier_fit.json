@@ -1,0 +1,71 @@
+{
+  "n_train": 2566,
+  "k_neighbours": 10,
+  "per_finding": {
+    "Enlarged Cardiomediastinum": {
+      "C": 0.01,
+      "train_cv_auroc": 0.6350727077783921,
+      "train_positives": 202
+    },
+    "Cardiomegaly": {
+      "C": 0.01,
+      "train_cv_auroc": 0.8170894932606348,
+      "train_positives": 305
+    },
+    "Lung Opacity": {
+      "C": 0.01,
+      "train_cv_auroc": 0.805379944542119,
+      "train_positives": 359
+    },
+    "Lung Lesion": {
+      "C": 0.01,
+      "train_cv_auroc": 0.6182123139282968,
+      "train_positives": 123
+    },
+    "Edema": {
+      "C": 0.01,
+      "train_cv_auroc": 0.8609063721565487,
+      "train_positives": 68
+    },
+    "Consolidation": {
+      "C": 0.2,
+      "train_cv_auroc": 0.7347877378652397,
+      "train_positives": 23
+    },
+    "Pneumonia": {
+      "C": 0.01,
+      "train_cv_auroc": 0.718889442113,
+      "train_positives": 85
+    },
+    "Atelectasis": {
+      "C": 0.01,
+      "train_cv_auroc": 0.7723713916030875,
+      "train_positives": 241
+    },
+    "Pneumothorax": {
+      "C": 0.01,
+      "train_cv_auroc": 0.7517538683451351,
+      "train_positives": 24
+    },
+    "Pleural Effusion": {
+      "C": 0.01,
+      "train_cv_auroc": 0.8446498873502857,
+      "train_positives": 123
+    },
+    "Pleural Other": {
+      "C": 0.01,
+      "train_cv_auroc": 0.7675601556970983,
+      "train_positives": 54
+    },
+    "Fracture": {
+      "C": 0.01,
+      "train_cv_auroc": 0.6360630156994914,
+      "train_positives": 89
+    },
+    "Support Devices": {
+      "C": 0.01,
+      "train_cv_auroc": 0.8119658428003997,
+      "train_positives": 113
+    }
+  }
+}

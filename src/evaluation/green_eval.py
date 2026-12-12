@@ -106,7 +106,7 @@ def load_green(model: str, output_dir: str, split_model: bool):
 def main():
     from src.evaluation.findings_only_eval import findings_references
     from src.evaluation.evaluate_stage import load_generations
-    from src.pipeline.common import load_configs, path
+    from src.pipeline.common import load_benchmark, load_configs, path
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", choices=["val", "test"], default="test")
@@ -137,7 +137,7 @@ def main():
         print(json.dumps(res, indent=2))
         return
 
-    processed = pd.read_csv(path(dcfg["paths"]["processed_master_csv"]))
+    processed = load_benchmark(dcfg)   # IU rows; with MTS_EXTERNAL_COHORT also the external cohort (DR-053)
     systems = {}
     for spec in args.system:
         name, p = spec.split("=", 1)
